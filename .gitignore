@@ -1,0 +1,4 @@
+Portfolio-prod.zip
+node_modules/
+.wrangler/
+.DS_Store
