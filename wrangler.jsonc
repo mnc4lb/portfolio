@@ -1,0 +1,13 @@
+// Config identique au Worker en ligne (lue le 9 déc. 2026)
+{
+  "name": "maximechassard",
+  "account_id": "686bab6ff04ed39b23b943fa1f9e0f5b",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "preview_urls": true,
+  "workers_dev": true
+}

@@ -6,8 +6,11 @@ Le site est généré par un script Python qui a été PERDU : seul le rendu (HT
 ## Règles de travail (non négociables)
 - Réponses en français, courtes, la réponse d'abord.
 - N'invente rien (chiffres, citations, clients, claims). Ce qui n'est pas confirmé est retiré.
-- JAMAIS de déploiement sans un « oui » explicite de Maxime. Il téléverse lui-même le zip sur Cloudflare.
-- Zip de livraison toujours nommé `Portfolio-prod.zip` (dossier `dist` zippé).
+- JAMAIS de déploiement sans un « oui » explicite de Maxime.
+- Hébergement : Cloudflare **Worker** `maximechassard` (assets statiques, dossier `site/`, config `wrangler.jsonc`), relié au dépôt GitHub mnc4lb/portfolio via Workers Builds.
+  - Push sur `main` = mise en PROD. Ne pousser sur `main` qu'après le « oui ».
+  - Chaque piste / test = une branche → version de test avec son propre lien (non production). C'est ce lien qu'on envoie à Maxime pour valider.
+- Zip de secours : `bash build-zip.sh` → `Portfolio-prod.zip` (contenu de `site/`).
 - Ne jamais demander de token ou mot de passe dans le chat.
 - Ne jamais créer de dossiers ni de favoris dans la barre de favoris de son Chrome.
 - Avant de produire du design : chercher de l'inspiration récente (Awwwards, details.so, Mobbin, 21st.dev, componentry.dev, manus.im). Proposer TOUJOURS plusieurs axes, en VISUEL (maquettes ou prototypes navigables), jamais seulement décrits en mots : il ne se représente pas « mot géant » sans le voir.

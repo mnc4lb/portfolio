@@ -14,6 +14,7 @@ grep -ohE "(https://maximechassard\.fr)?/assets/[A-Za-z0-9_./-]+\.(webp|jpg|jpeg
   done
 # enlève les ?v=… des noms de fichiers
 find . -name '*\?*' | while read -r f; do b="${f%%\?*}"; mv "$f" "$b"; done
+curl -s "$B/__page-introuvable__" -o 404.html
 rm -rf "$OUT"; mkdir -p "$OUT"; cp -a . "$OUT"/
 rm -rf "$TMP"
 echo "OK : $(find "$OUT" -type f | wc -l) fichiers dans $OUT"
