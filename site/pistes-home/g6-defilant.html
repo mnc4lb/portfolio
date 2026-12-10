@@ -1,0 +1,23 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>6 · Défilant — maquette homepage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="gal.css"><style>.hero h1 em{font-style:normal;color:rgba(13,22,31,.32)}
+.hero{padding-top:clamp(160px,22vh,240px);padding-bottom:clamp(48px,6vw,80px);display:flex;justify-content:space-between;align-items:end;gap:48px}
+.hero h1{font-size:clamp(48px,6vw,96px);line-height:.96;max-width:12ch}
+.hero p{font-size:17px;color:var(--mut);max-width:36ch}
+.hz{position:relative}
+.hz .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
+.tr{display:flex;gap:clamp(16px,2vw,32px);padding:0 var(--pad);will-change:transform}
+.tr a{flex:none;width:clamp(280px,34vw,560px)}
+.tr .ph{aspect-ratio:4/5}
+.ct{position:absolute;left:var(--pad);bottom:40px;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+@media(max-width:760px){.hero{display:block}.hero p{margin-top:24px}.hz{height:auto!important}.hz .pin{position:static;height:auto;overflow-x:auto;padding:24px 0}.tr{transform:none!important}.tr a{width:72vw}.ct{display:none}}</style></head><body>
+<header class="w hero"><h1 data-r>Maxime Chassard, <em>product designer et enseignant</em></h1><p data-r>Je conçois des interfaces claires pour les startups et les marques, et j'enseigne l'UX/UI.</p></header>
+<section class="hz" id="hz"><div class="pin"><div class="tr" id="tr"></div><p class="ct" id="ct"></p></div></section>
+<div id="S"></div>
+<script src="gal.js"></script><script>(function(){tr.innerHTML=P.map(function(p){return '<a href="'+p.u+'"><div class="ph"><img src="'+p.i+'" alt="'+p.t+'"></div><div class="cap"><b>'+p.t+'</b><span>'+p.c+' · '+p.y+'</span></div></a>'}).join('');
+function sz(){if(innerWidth<=760){hz.style.height='';return}var d=tr.scrollWidth-innerWidth;hz.style.height=(innerHeight+d)+'px';mv()}
+function mv(){if(innerWidth<=760)return;var r=hz.getBoundingClientRect(),d=tr.scrollWidth-innerWidth,k=Math.min(1,Math.max(0,-r.top/d||0));tr.style.transform='translateX('+(-k*d)+'px)';ct.textContent=Math.min(P.length,1+Math.round(k*(P.length-1)))+' / '+P.length}
+addEventListener('scroll',mv,{passive:true});addEventListener('resize',sz);addEventListener('load',sz);sz();
+})()</script></body></html>

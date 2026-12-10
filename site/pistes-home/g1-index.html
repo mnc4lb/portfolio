@@ -1,0 +1,25 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>1 · Index — maquette homepage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="gal.css"><style>.hero h1 em{font-style:normal;color:rgba(13,22,31,.32)}
+.hero{padding-top:clamp(160px,22vh,240px);padding-bottom:clamp(64px,8vw,96px)}
+.hero h1{font-size:clamp(56px,7vw,112px);line-height:.94;max-width:12ch}
+.hero p{margin-top:40px;font-size:17px;max-width:420px;color:var(--mut)}
+.band{aspect-ratio:21/9}
+.ix{border-top:1px solid var(--line)}
+.ix a{display:grid;grid-template-columns:3fr 2fr 1fr;align-items:baseline;gap:24px;padding:28px 0;border-bottom:1px solid var(--line);transition:color .25s}
+.ix h3{font-size:clamp(28px,3.4vw,48px)}.ix span{color:var(--mut)}.ix span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.ix:hover a{color:rgba(13,22,31,.28)}.ix:hover a:hover{color:var(--ink)}
+.pv{position:fixed;right:var(--pad);top:50%;width:min(28vw,420px);aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;pointer-events:none;opacity:0;transform:translateY(-50%);transition:opacity .3s;z-index:5}
+.pv.on{opacity:1}.pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}.pv img.on{opacity:1}
+@media(max-width:760px){.ix a{grid-template-columns:1fr;gap:4px}.ix span:last-child{text-align:left}.pv{display:none}}</style></head><body>
+<header class="w hero"><h1 data-r>Maxime Chassard, <em>product designer et enseignant</em></h1><p data-r>Je conçois des interfaces claires pour les startups et les marques, et j'enseigne l'UX/UI.</p></header>
+<div class="w"><div class="ph band" data-r><img src="/assets/projets/sncf-connect/card.webp" alt=""></div></div>
+<section class="sec"><div class="w"><h2 class="h2" data-r>Projets</h2><div class="ix" id="ix" data-r></div><div class="pv" id="pv" aria-hidden="true"></div></div></section>
+<div id="S"></div>
+<script src="gal.js"></script><script>(function(){ix.innerHTML=P.map(function(p){return '<a href="'+p.u+'" data-i="'+p.i+'"><h3>'+p.t+'</h3><span>'+p.c+' · '+p.k+'</span><span>'+p.y+'</span></a>'}).join('');
+pv.innerHTML=P.map(function(p){return '<img src="'+p.i+'" alt="" data-k="'+p.i+'">'}).join('');
+ix.addEventListener('mouseover',function(e){var a=e.target.closest('a');if(!a)return;pv.classList.add('on');pv.querySelectorAll('img').forEach(function(i){i.classList.toggle('on',i.dataset.k===a.dataset.i)})});
+ix.addEventListener('mouseleave',function(){pv.classList.remove('on')});
+})()</script></body></html>

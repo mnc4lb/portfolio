@@ -1,0 +1,20 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>3 · Plein cadre — maquette homepage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="gal.css"><style>
+.top{height:100vh;min-height:560px;position:relative}
+.top .ph{position:absolute;inset:0;border-radius:0}
+.hero{padding-block:clamp(56px,7vw,96px) clamp(96px,12vw,160px);display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
+.hero h1{font-size:clamp(48px,6vw,96px);line-height:.96}
+.hero p{font-size:17px;color:var(--mut);max-width:38ch;justify-self:end}
+.fc{display:grid;gap:clamp(96px,12vw,160px)}
+.fc .ph{aspect-ratio:16/9}
+.fc .cap{font-size:17px;margin-top:20px}
+@media(max-width:760px){.top{height:70vh}.hero{grid-template-columns:1fr}.hero p{justify-self:start}}</style></head><body>
+<div class="top"><div class="ph"><img src="/assets/projets/ca-joue/card.webp" alt=""></div></div>
+<header class="w hero"><h1 data-r>Maxime Chassard</h1><p data-r>Product designer et enseignant. Je conçois des interfaces claires pour les startups et les marques, et j'enseigne l'UX/UI.</p></header>
+<section class="w"><div class="fc" id="fc"></div></section>
+<div id="S"></div>
+<script src="gal.js"></script><script>(function(){fc.innerHTML=P.map(function(p){return '<a href="'+p.u+'" data-r><div class="ph"><img src="'+p.i+'" alt="'+p.t+'"></div><div class="cap"><b>'+p.t+'</b><span>'+p.c+' · '+p.k+' · '+p.y+'</span></div></a>'}).join('');
+})()</script></body></html>
