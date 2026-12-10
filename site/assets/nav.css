@@ -1,23 +1,6 @@
-/* ===== Pistes de navigation (prototype) — A Îlot · B Index · C Rideau ===== */
+/* ===== Navigation : Index (desktop) + panneau plein écran (mobile) ===== */
 :root{--nv-dark:#0d161f;--nv-ice:#BCDEFC;--nv-ice2:#E7F3FE;--nv-ivory:#F7FAFC;--nv-e:cubic-bezier(.2,.7,.2,1)}
-.nvp-menu,.nvp-cap,.nvp-sheet{display:none}
-
-/* ---------- A · Îlot : capsule centrée, surlignage qui glisse, se referme en îlot au scroll ---------- */
-html[data-nav=a] .top .nav{display:none}
-html[data-nav=a] .nvp-cap{display:flex;align-items:center;position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:60;
-  background:var(--nv-dark);border-radius:999px;padding:5px;box-shadow:inset 0 0 0 1px rgba(247,250,252,.10);color:var(--nv-ivory);font:500 14px/1 Inter,sans-serif;transition:padding .35s var(--nv-e)}
-html[data-nav=a] .nvp-cap a{position:relative;z-index:1;display:block;padding:11px 16px;border-radius:999px;color:inherit;white-space:nowrap;transition:color .2s}
-html[data-nav=a] .nvp-cap a[aria-current=page]{color:var(--nv-ice)}
-html[data-nav=a] .nvp-cap .nvp-hl{position:absolute;z-index:0;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:var(--nv-ivory);opacity:0;transition:transform .28s var(--nv-e),width .28s var(--nv-e),opacity .2s}
-html[data-nav=a] .nvp-cap a.on{color:var(--nv-dark)}
-html[data-nav=a] .nvp-cap .nvp-x{display:grid;grid-template-columns:0fr;transition:grid-template-columns .35s var(--nv-e),opacity .25s;opacity:0;overflow:hidden}
-html[data-nav=a] .nvp-cap .nvp-x>*{min-width:0;overflow:hidden;display:flex}
-html[data-nav=a] .nvp-cap .nvp-star{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;color:var(--nv-ivory)}
-html[data-nav=a] .nvp-cap .nvp-star svg{flex:none;width:18px!important;min-width:18px;height:18px}
-html[data-nav=a] .nvp-cap .nvp-ct{background:var(--nv-ice);color:#102C40;margin-left:4px}
-html[data-nav=a] .nvp-cap .nvp-ct:hover{background:var(--nv-ice2)}
-html[data-nav=a].nvp-scrolled .nvp-cap .nvp-x{grid-template-columns:1fr;opacity:1}
-html[data-nav=a].nvp-scrolled .top{transform:translateY(-110%)!important;transition:transform .35s var(--nv-e)}
+.nvp-menu,.nvp-sheet{display:none}
 
 /* ---------- B · Index : sommaire numéroté, lettres qui roulent au survol ---------- */
 html[data-nav=b] .top .nav{gap:clamp(18px,2.4vw,34px)}
@@ -69,24 +52,16 @@ html.nvp-open .nvp-foot{opacity:.75;transition-delay:.45s}
 
 /* ---------- Mobile : toutes les pistes passent au panneau ---------- */
 @media (max-width:760px){
-  html[data-nav] .top .nav,html[data-nav=a] .nvp-cap{display:none!important}
+  html[data-nav] .top .nav{display:none!important}
   html[data-nav] .nvp-menu{display:inline-flex}
   html[data-nav] .nvp-sheet{display:grid;grid-template-columns:1fr;padding-top:110px}
   html[data-nav] .nvp-pv{display:none}
-  html[data-nav=a].nvp-scrolled .top{transform:none}
   .nvp-foot span{margin-left:0;width:100%}
   html[data-nav] .top .tcta{display:none}
   .nvp-links a[aria-current=page] small::after{content:""}
   html[data-nav] .nvp-sheet{padding-bottom:96px}
 }
 @media (prefers-reduced-motion:reduce){
-  .nvp-sheet,.nvp-links a,.nvp-roll i,.nvp-cap *,.nvp-pv,.nvp-foot{transition:opacity .15s!important;transform:none!important}
+  .nvp-sheet,.nvp-links a,.nvp-roll i,.nvp-pv,.nvp-foot{transition:opacity .15s!important;transform:none!important}
   .nvp-sheet{clip-path:none;opacity:0}html.nvp-open .nvp-sheet{opacity:1}
 }
-
-/* ---------- Sélecteur de piste (prototype uniquement) ---------- */
-.nvp-sw{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:90;display:flex;gap:4px;padding:5px;border-radius:999px;background:#fff;color:#0d161f;
-  box-shadow:0 6px 24px rgba(13,22,31,.22),inset 0 0 0 1px rgba(13,22,31,.08);font:500 13px/1 Inter,sans-serif}
-.nvp-sw b{font-weight:500;opacity:.55;padding:10px 8px 10px 10px}
-.nvp-sw button{border:0;background:transparent;border-radius:999px;padding:10px 14px;cursor:pointer;font:inherit;color:inherit}
-.nvp-sw button[aria-pressed=true]{background:#0d161f;color:#fff}

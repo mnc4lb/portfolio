@@ -1,4 +1,4 @@
-/* Pistes de footer (prototype) : ?foot=0|1|2 (0 = actuel), mémorisé */
+/* Footer « Révélation » : se découvre en fin de page, nom en défilement continu */
 (function(){
   var html=document.documentElement,f=document.getElementById('site-footer');if(!f)return;
   var v='1';/* piste retenue : Révélation */
@@ -24,9 +24,5 @@
   el.querySelector('.nvf-up').addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
   /* 1 : on sort « On commence quand ? » du footer pour qu'il recouvre le footer collé en bas */
   if(v==='1'&&sfx){var wr=document.createElement('div');wr.className='sf nvf-pre';f.parentNode.insertBefore(wr,f);wr.appendChild(sfx)}
-  var word=el.querySelector('.nvf-word'),tk=false;
-  if('IntersectionObserver' in window){new IntersectionObserver(function(e){el.classList.toggle('nvf-on',e[0].isIntersecting)}).observe(el)}else el.classList.add('nvf-on');
-  function upd(){tk=false;var vh=innerHeight;
-        if(v==='2'&&sfx){var b=sfx.getBoundingClientRect(),p2=Math.min(1,Math.max(0,(vh-b.bottom)/(vh*.35)));sfx.style.setProperty('--p2',p2.toFixed(3))}}
-  addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd();
+    if('IntersectionObserver' in window){new IntersectionObserver(function(e){el.classList.toggle('nvf-on',e[0].isIntersecting)}).observe(el)}else el.classList.add('nvf-on');
 })();

@@ -1,9 +1,9 @@
-/* ===== Pistes de footer (prototype) — 1 Révélation (réf. Casa Momo) · 2 Carte (réf. Sidejob) ===== */
+/* ===== Footer « Révélation » (réf. Casa Momo) ===== */
 .nvf{display:none}
-html[data-foot="1"] .sf>.w,html[data-foot="2"] .sf>.w{display:none}
+html[data-foot="1"] .sf>.w{display:none}
 html[data-foot] .sfx[data-relief]{--relief:none}
 html[data-foot] .sfx .relief,html[data-foot] .sfx canvas.relief{display:none!important}
-html[data-foot="1"] .nvf,html[data-foot="2"] .nvf{display:block}
+html[data-foot="1"] .nvf{display:block}
 .nvf{--bg:#0d161f;--fg:#F7FAFC;--mut:rgba(247,250,252,.5);--line:rgba(247,250,252,.16);position:relative;background:#0d161f;color:#F7FAFC;text-align:left;font:400 15px/1.5 Inter,sans-serif;padding:clamp(48px,6vw,80px) clamp(20px,4vw,56px) 28px;overflow:hidden}
 .nvf a{color:inherit;text-decoration:none}
 .nvf-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:32px clamp(24px,4vw,64px);align-items:start}
@@ -39,19 +39,8 @@ html[data-foot="1"] .nvf-word span{display:inline-flex;align-items:center;paddin
 html[data-foot="1"] .nvf-word i{display:inline-flex;padding-left:.3em;opacity:.35}
 html[data-foot="1"] .nvf-word i svg{width:.42em;height:.42em}
 @keyframes nvf-mq{to{transform:translateX(-33.333%)}}
-html[data-foot="2"] .nvf-word{display:none}
 
-/* ---- 2 · Carte : « On commence quand ? » se détache en carte arrondie au-dessus du footer sombre ---- */
-html[data-foot="2"] .sf{background:#0d161f!important;padding:0}
-html[data-foot="2"] .sfx{--c:var(--p2,0);clip-path:inset(0 calc(var(--c)*clamp(14px,2.6vw,40px)) calc(var(--c)*clamp(14px,2.6vw,40px)) round 0 0 calc(var(--c)*32px) calc(var(--c)*32px));will-change:clip-path}
-html[data-foot="2"] .sfx .anat{transform:translateY(calc(var(--p2,0)*-28px));transition:none}
-html[data-foot="2"] .nvf{padding-top:clamp(40px,5vw,64px)}
-html[data-foot="2"] .nvf-id{display:flex;align-items:center;gap:14px;font:500 clamp(32px,4vw,56px)/1 Figtree,Inter,sans-serif;letter-spacing:-.03em;margin-bottom:clamp(40px,5vw,64px)}
 html[data-foot="1"] .nvf-id{display:none}
-html[data-foot="2"] .nvf-l:hover a{opacity:.35}
-html[data-foot="2"] .nvf-l a{transition:opacity .2s}
-html[data-foot="2"] .nvf-l:hover a:hover{opacity:1}
-html[data-foot="2"] .nvf-bot .nvf-star{display:none}
 
 @media (max-width:760px){
   .nvf-cols{grid-template-columns:1fr 1fr}

@@ -14,7 +14,13 @@
 - Contact : uniquement le formulaire par étapes (une question par étape, réponse présélectionnée), coordonnées dessous, lien Malt https://www.malt.fr/profile/maximechassard, « Paris, disponible pour de nouveaux projets ».
 - Verre à insert : section « Pour passer du concept au produit. » validée ; le reste de la page jugé trop chargé, à revoir section par section ; plus de jargon rainure/cercle/croix.
 
-## Footer
+## Navigation (10 déc. 2026)
+Piste « Index » retenue, SANS numéros : liens texte à droite, lettres qui roulent au survol, filet bleu glace sous la page en cours. Mobile : bouton « Menu » + panneau plein écran (grands liens, réseaux, « Paris, disponible… »). Écartées : capsule « Îlot », rideau plein écran sur desktop. Code : `assets/nav.css` / `nav.js`.
+
+## Footer (10 déc. 2026, remplace la version ci-dessous)
+Piste « Révélation » (réf. Casa Momo) : la page se soulève et découvre le footer sombre en fin de page. Colonnes Menu / Réseaux (LinkedIn, Dribbble, Malt, Casar Studio ↗) / Contact, « Haut de page », étoile + © 2026 — Paris, puis « Maxime Chassard » géant tout en bas en défilement continu (~55 px/s, sans icône). EXCEPTION VOULUE à la règle « pas de boucles d'animation ». Hachures retirées. Écartée : piste « Carte » (réf. Sidejob). Code : `assets/footer.css` / `footer.js`.
+
+## Footer (ancienne version)
 « On commence quand ? » (tout blanc), un seul CTA discret, étoile Logo.svg blanche en bas à gauche, menu + icônes de réseaux sur une ligne (menu séparé des réseaux), Casar Studio présent, flèche retour en haut à droite. Languette « Jouer dans mon bureau » sous le footer, discrète (34 px dépassent), plan de travail isométrique : pomme, livres, plante, lampe, mug / verre, cube, ordinateur, crayons, cactus. Pas de ballon.
 
 ## Motion et jeu
