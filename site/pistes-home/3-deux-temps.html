@@ -1,0 +1,39 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>3 · Deux temps — maquette homepage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="base.css"><style>body{background:var(--white);color:var(--ink)}
+.hero{position:relative;height:100svh;min-height:640px;color:#F7FAFC;background:var(--dark);overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero .in2{position:absolute;inset:auto 0 0;padding:0 var(--pad) clamp(40px,6vw,72px);display:flex;justify-content:space-between;align-items:end;gap:32px}
+.hero h1{font-size:clamp(56px,8.4vw,136px);line-height:.92}
+.hero p{max-width:360px;font-size:17px;opacity:.8}
+.sec{padding:clamp(96px,12vw,160px) 0}
+.h2{font-size:clamp(36px,4.4vw,56px)}
+.row{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px}
+.film{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad) 8px;scrollbar-width:none}
+.film::-webkit-scrollbar{display:none}
+.film a{flex:0 0 min(72vw,880px);scroll-snap-align:start}
+.film figure{aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#eef1f4}.film img{width:100%;height:100%;object-fit:cover}
+.film .cap{display:flex;justify-content:space-between;margin-top:16px;font-size:17px}.film .cap span{color:rgba(13,22,31,.55)}
+.arr{display:flex;gap:8px}.arr button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(13,22,31,.16);background:none;cursor:pointer;font-size:18px;color:var(--ink);transition:background-color .2s}.arr button:hover{background:rgba(13,22,31,.05)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.split p{font-size:18px;color:rgba(13,22,31,.7);margin-top:24px;max-width:44ch}
+.split figure{aspect-ratio:4/5;border-radius:16px;overflow:hidden}.split figure img{width:100%;height:100%;object-fit:cover}
+.line{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:56px}
+.line div{border-top:1px solid rgba(13,22,31,.12);padding-top:20px}
+.line b{display:block;font:500 clamp(28px,3vw,44px)/1.05 Figtree,Inter,sans-serif;letter-spacing:-.03em}
+.line small{display:block;margin-top:10px;color:rgba(13,22,31,.6);font-size:15px}
+.logos{padding:56px 0;opacity:.55;filter:brightness(0)}
+.q{font:500 clamp(32px,4vw,56px)/1.1 Figtree,Inter,sans-serif;letter-spacing:-.03em;max-width:22ch}
+.end{background:var(--dark);color:#F7FAFC;padding:clamp(120px,14vw,200px) 0 clamp(64px,8vw,96px)}
+.end h2{font-size:clamp(56px,8vw,128px);line-height:.94;margin-bottom:40px}
+.ft{padding-top:24px}
+@media(max-width:760px){.split,.line{grid-template-columns:1fr}.hero .in2{flex-direction:column;align-items:start}}</style></head><body><header class="hero"><img src="/assets/projets/sncf-connect/card.webp" alt=""><div class="in2"><h1 data-r>Maxime<br>Chassard</h1><p data-r>Product designer & enseignant. Je conçois des interfaces claires pour les startups et les marques, et j'enseigne l'UX/UI.</p></div></header>
+<section class="sec"><div class="w row"><h2 class="h2" data-r>Rendre le complexe évident</h2><div class="arr"><button type="button" aria-label="Projet précédent" onclick="document.querySelector('.film').scrollBy({left:-600,behavior:'smooth'})">←</button><button type="button" aria-label="Projet suivant" onclick="document.querySelector('.film').scrollBy({left:600,behavior:'smooth'})">→</button></div></div><div class="film"><a href="/project-sncf-connect"><figure><img src="/assets/projets/sncf-connect/card.webp" alt="" loading="lazy"></figure><div class="cap"><span style="color:var(--ink)">SNCF Connect</span><span>UX / UI · 2024</span></div></a><a href="/project-ca-joue"><figure><img src="/assets/projets/ca-joue/card.webp" alt="" loading="lazy"></figure><div class="cap"><span style="color:var(--ink)">Ça joue</span><span>UX / UI · 2026</span></div></a><a href="/project-liora"><figure><img src="/assets/projets/liora/card.webp" alt="" loading="lazy"></figure><div class="cap"><span style="color:var(--ink)">Liora</span><span>Product Design · 2025</span></div></a><a href="/project-naturalia"><figure><img src="/assets/projets/naturalia/card.webp" alt="" loading="lazy"></figure><div class="cap"><span style="color:var(--ink)">Naturalia</span><span>E-commerce · 2025</span></div></a><a href="/project-hirepower"><figure><img src="/assets/projets/hirepower/card.webp" alt="" loading="lazy"></figure><div class="cap"><span style="color:var(--ink)">HirePower</span><span>UX / UI · 2025</span></div></a><a href="/project-learn-nexus"><figure><img src="/assets/projets/learn-nexus/card.webp" alt="" loading="lazy"></figure><div class="cap"><span style="color:var(--ink)">Learn & Nexus</span><span>Product Design · 2024</span></div></a><a href="/project-datascientest-studio"><figure><img src="/assets/projets/datascientest-studio/card.webp" alt="" loading="lazy"></figure><div class="cap"><span style="color:var(--ink)">DataScientest Studio</span><span>UX / UI · 2023</span></div></a></div><div class="w" style="margin-top:40px"><a class="t2" href="/projects">Tous les projets</a></div></section>
+<div class="w logos" data-r><img src="/assets/logos.svg" alt="Ils m'ont fait confiance : FAIRE, CACD2, Liora, Dataiku, a+, DataScientest, Edifil, Doctoform" style="width:100%;max-width:900px;height:auto"></div>
+<section class="sec"><div class="w" style="max-width:1600px"><h2 class="h2" data-r style="max-width:18ch">Du marketing digital au product design</h2><div class="split" style="align-items:start"><p data-r>Ingénieur EFREI, passé par le marketing digital chez Dataiku, aujourd'hui product designer en freelance et enseignant chez Liora : business d'un côté, utilisateur de l'autre.</p><p data-r><a class="t2" href="/about">En savoir plus</a></p></div></div></section>
+<section class="sec" style="padding-top:0"><div class="w"><h2 class="h2" data-r>Je transmets ce que je pratique</h2><div class="line" data-r><div><b>35+</b><small>masterclasses UX chez Liora</small></div><div><b>1000+</b><small>apprenants formés chez Liora</small></div><div><b>2 h</b><small>par session, UX/UI et Figma</small></div></div><h2 class="h2" style="margin-top:clamp(96px,12vw,160px)" data-r>Trois temps, du flou à l'évidence</h2><div class="line" data-r><div><b>Recherche</b><small>Interviews, observation, analyse des usages</small></div><div><b>Design</b><small>Wireframes, UI et design system</small></div><div><b>Test</b><small>Prototypes validés avec de vrais utilisateurs</small></div></div></div></section>
+<section class="sec" style="padding-top:0"><a class="w split" href="/design-produit"><div><h2 class="h2" data-r>Du design produit au design industriel</h2><p data-r>Un verre qui ne glisse plus, un affichage qui renseigne en un coup d'œil.</p><p data-r><span class="t2">Voir les projets</span></p></div><figure data-o><img src="/assets/verre-famille.webp" alt="" loading="lazy"></figure></a></section>
+<section class="sec" style="padding-top:0"><div class="w"><p class="q" data-r>« Maxime a apporté une réelle valeur ajoutée au projet. »</p><p style="margin-top:24px;color:rgba(13,22,31,.55)" data-r>Younes · Daiki Consulting, avis Malt, septembre 2025</p><p style="margin-top:40px" data-r><a class="t2" href="/testimonials">Lire tous les retours</a></p></div></section>
+<section class="end"><div class="w"><h2 data-r>On commence<br>quand ?</h2><a class="cta" data-r href="/contact">Lancer la conversation<i></i></a></div></section><script src="base.js"></script></body></html>
