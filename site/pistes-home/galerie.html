@@ -28,16 +28,26 @@
 .ty:hover a{color:rgba(13,22,31,.25)}.ty:hover a:hover{color:var(--ink)}
 .hs{max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none;position:fixed;left:50%;bottom:68px;transform:translateX(-50%);z-index:90;display:flex;gap:2px;padding:4px;border-radius:999px;background:#fff;box-shadow:0 6px 24px rgba(13,22,31,.18),inset 0 0 0 1px rgba(13,22,31,.08);font:500 13px/1 Inter,sans-serif}
 .hs span{padding:10px 8px 10px 12px;color:rgba(13,22,31,.5)}.hs button{white-space:nowrap;border:0;background:none;font:inherit;padding:10px 12px;border-radius:999px;cursor:pointer;color:#0d161f}.hs button[aria-pressed=true]{background:#0d161f;color:#fff}
+
+.wall{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(16px,2vw,32px);row-gap:clamp(64px,8vw,128px);align-items:start}
+.wall figcaption{margin-top:12px;font-size:14px;color:var(--mut)}
+.wall .w1{grid-column:1/6}.wall .w1 .ph{aspect-ratio:1408/1334}
+.wall .w2{grid-column:7/13;margin-top:clamp(64px,10vw,160px)}.wall .w2 .ph{aspect-ratio:2/1}
+.wall .w3{grid-column:2/9}.wall .w3 .ph{aspect-ratio:1993/1404}
+.wall .w4{grid-column:10/13;margin-top:clamp(96px,14vw,220px)}.wall .w4 .ph{aspect-ratio:779/1646}
+.wall .w5{grid-column:4/10}.wall .w5 .ph{aspect-ratio:1398/1100}
+@media(max-width:760px){.wall .w1,.wall .w2,.wall .w3,.wall .w5{grid-column:1/13;margin:0}.wall .w4{grid-column:3/11;margin:0}}
 @media(max-width:760px){.hero{min-height:0}.hero[data-h]{grid-template-columns:1fr}.hero[data-h] .rt{display:grid;justify-items:start;gap:24px;border:0;padding:0}.hero[data-h=c] .intro{grid-row:auto}.ty small{margin-left:0;text-align:left;width:100%}}</style></head><body>
-<header class="w hero" data-h="a" id="hero"><h1 data-r>Maxime Chassard, <em>product designer et enseignant</em></h1><p class="intro" data-r>Je conçois des interfaces claires pour les startups et les marques, et j'enseigne l'UX/UI.</p><div class="rt" data-r><p class="av">Basé à Paris, disponible pour de nouveaux projets</p><div class="acts"><a class="cta" href="/contact">Lancer la conversation<i></i></a><a class="t2" href="#projets">Voir les projets</a></div></div></header>
+<header class="w hero" data-h="b" id="hero"><h1 data-r>Maxime Chassard, <em>product designer et enseignant</em></h1><p class="intro" data-r>Je conçois des interfaces claires pour les startups et les marques, et j'enseigne l'UX/UI.</p><div class="rt" data-r><p class="av">Basé à Paris, disponible pour de nouveaux projets</p><div class="acts"><a class="cta" href="/contact">Lancer la conversation<i></i></a><a class="t2" href="#projets">Voir les projets</a></div></div></header>
 <section class="sec" id="projets" style="padding-top:clamp(96px,12vw,160px)"><div class="w"><div class="hd" data-r><h2 class="h2">Projets</h2><a class="t2" href="/projects">Tous les projets</a></div><div class="ty" id="ty"></div></div></section>
+<section class="w wall" aria-label="Extraits de projets">
+<figure class="w1" data-r><div class="ph"><img src="/assets/projets/sncf-connect/heatmaps.webp" alt="Cartes de chaleur sur les écrans SNCF Connect" loading="lazy"></div><figcaption>SNCF Connect, cartes de chaleur</figcaption></figure>
+<figure class="w2" data-r><div class="ph"><img src="/assets/projets/ca-joue/tournoi-1.webp" alt="Parcours de création de match, Ça joue" loading="lazy"></div><figcaption>Ça joue, parcours de création de match</figcaption></figure>
+<figure class="w3" data-r><div class="ph"><img src="/assets/projets/hirepower/pipeline.webp" alt="Pipeline de recrutement, HirePower" loading="lazy"></div><figcaption>HirePower, pipeline de recrutement</figcaption></figure>
+<figure class="w4" data-r><div class="ph"><img src="/assets/projets/naturalia/parcours-1.webp" alt="Écran d'accueil, Naturalia" loading="lazy"></div><figcaption>Naturalia</figcaption></figure>
+<figure class="w5" data-r><div class="ph"><img src="/assets/verre-croquis-1.webp" alt="Croquis du verre à insert" loading="lazy"></div><figcaption>Verre à insert, croquis</figcaption></figure>
+</section>
 <div id="S"></div>
 <script src="gal.js"></script><script>(function(){ty.innerHTML=P.slice(0,4).map(function(p,i){var im='<span class="ph"><img src="'+p.i+'" alt=""></span>',w=p.t.split(' '),t=w.length>1?w[0]+' '+im+' '+w.slice(1).join(' '):(i%2?im+' '+p.t:p.t+' '+im);return '<a href="'+p.u+'" data-r>'+t+'<small>'+p.c+' · '+p.k+'<br>'+p.y+'</small></a>'}).join('');
-var in_=hero.querySelector('.intro'),rt=hero.querySelector('.rt');
-function setH(h){hero.dataset.h=h;localStorage.setItem('gal-hero',h);
- if(h==='a'){rt.prepend(in_)}else if(h==='b'){rt.prepend(in_)}else{hero.insertBefore(in_,rt)}
- hs.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.h===h)})}
-var hs=document.createElement('div');hs.className='hs';hs.innerHTML='<span>Hero</span><button type="button" data-h="a">A · Deux colonnes</button><button type="button" data-h="b">B · Ligne de base</button><button type="button" data-h="c">C · Disponibilité</button>';document.body.appendChild(hs);
-hs.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setH(b.dataset.h)});
-setH(localStorage.getItem('gal-hero')||'a');
+hero.querySelector('.rt').prepend(hero.querySelector('.intro'));
 })()</script></body></html>
