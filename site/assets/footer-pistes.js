@@ -19,7 +19,7 @@
    '<a class="nvf-up" href="#" aria-label="Revenir en haut de la page"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg>Haut de page</a>'+
    '</div>'+
    '<div class="nvf-bot"><span class="nvf-star" aria-hidden="true">'+s+'</span><span>© 2026 — Paris</span></div>'+
-   '<div class="nvf-mq" aria-hidden="true"><div class="nvf-word">'+Array(4).join('<span>Maxime Chassard<i>'+s+'</i></span>')+'</div></div>';
+   '<div class="nvf-mq" aria-hidden="true"><div class="nvf-word">'+Array(4).join('<span>Maxime Chassard</span>')+'</div></div>';
   f.appendChild(el);if(v!=='0'&&sfx)sfx.removeAttribute('data-relief');
   el.querySelector('.nvf-up').addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
   /* 1 : on sort « On commence quand ? » du footer pour qu'il recouvre le footer collé en bas */
