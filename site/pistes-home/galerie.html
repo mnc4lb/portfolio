@@ -2,22 +2,42 @@
 <meta name="robots" content="noindex"><title>Galerie — maquette homepage</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&family=Inter:wght@400;500&display=swap">
-<link rel="stylesheet" href="gal.css"><style>.hero{padding-top:clamp(160px,22vh,240px);padding-bottom:clamp(64px,8vw,96px)}
+<link rel="stylesheet" href="gal.css"><style>.hero{min-height:92vh;padding-top:clamp(140px,20vh,200px);padding-bottom:clamp(56px,8vh,96px);display:grid;gap:48px;align-content:end}
 .hero h1{font-size:clamp(56px,7vw,112px);line-height:.94;max-width:12ch}
-.hero h1 em{font-style:normal;color:rgba(13,22,31,.5)}
-.hero p{margin-top:40px;font-size:17px;max-width:420px;color:rgba(13,22,31,.68)}
-.acts{margin-top:40px;display:flex;align-items:center;gap:32px;flex-wrap:wrap}
-.band{aspect-ratio:21/9}
-.hd{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:48px}.hd .h2{margin:0}
+.hero h1 em{font-style:normal;color:rgba(13,22,31,.24)}
+.hero .intro{font-size:17px;max-width:400px;color:rgba(13,22,31,.5)}
+.acts{display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+.av{font-size:15px;color:rgba(13,22,31,.5);display:flex;align-items:center;gap:10px}
+.av::before{content:"";width:8px;height:8px;border-radius:50%;background:#3FA66B}
+/* A : deux colonnes, texte et CTA en bas à droite */
+.hero[data-h=a]{grid-template-columns:7fr 5fr;align-items:end}
+.hero[data-h=a] .rt{display:grid;gap:32px;justify-items:start;padding-bottom:12px}
+.hero[data-h=a] .av{display:none}
+/* B : titre pleine largeur, ligne de base texte à gauche / CTA à droite */
+.hero[data-h=b] .rt{display:flex;justify-content:space-between;align-items:end;gap:32px;border-top:1px solid var(--line);padding-top:32px}
+.hero[data-h=b] .av{display:none}
+/* C : titre + texte à gauche, disponibilité + CTA à droite */
+.hero[data-h=c]{grid-template-columns:7fr 5fr;align-items:end}
+.hero[data-h=c] .rt{display:grid;gap:24px;justify-items:end;padding-bottom:12px;grid-column:2;grid-row:1/3;align-self:end}
+.hero[data-h=c] .intro{grid-column:1;grid-row:2}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:56px}.hd .h2{margin:0}
 .ty a{display:flex;align-items:center;gap:.3em;flex-wrap:wrap;border-top:1px solid var(--line);padding:clamp(16px,2vw,28px) 0;font:500 clamp(44px,7.4vw,128px)/1 Figtree,Inter,sans-serif;letter-spacing:-.04em;transition:color .25s}
 .ty a:last-child{border-bottom:1px solid var(--line)}
 .ty .ph{display:inline-block;height:.72em;aspect-ratio:4/3;flex:none;border-radius:2px}
 .ty small{margin-left:auto;font:400 15px/1.4 Inter,sans-serif;letter-spacing:0;color:var(--mut);text-align:right}
 .ty:hover a{color:rgba(13,22,31,.25)}.ty:hover a:hover{color:var(--ink)}
-@media(max-width:760px){.ty small{margin-left:0;text-align:left;width:100%}}</style></head><body>
-<header class="w hero"><h1 data-r>Maxime Chassard, <em>product designer et enseignant</em></h1><p data-r>Je conçois des interfaces claires pour les startups et les marques, et j'enseigne l'UX/UI.</p><div class="acts" data-r><a class="cta" href="/contact">Lancer la conversation<i></i></a><a class="t2" href="#projets">Voir les projets</a></div></header>
-<div class="w"><div class="ph band" data-r><img src="/assets/projets/sncf-connect/card.webp" alt=""></div></div>
-<section class="sec" id="projets"><div class="w"><div class="hd" data-r><h2 class="h2">Projets</h2><a class="t2" href="/projects">Tous les projets</a></div><div class="ty" id="ty"></div></div></section>
+.hs{max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none;position:fixed;left:50%;bottom:68px;transform:translateX(-50%);z-index:90;display:flex;gap:2px;padding:4px;border-radius:999px;background:#fff;box-shadow:0 6px 24px rgba(13,22,31,.18),inset 0 0 0 1px rgba(13,22,31,.08);font:500 13px/1 Inter,sans-serif}
+.hs span{padding:10px 8px 10px 12px;color:rgba(13,22,31,.5)}.hs button{white-space:nowrap;border:0;background:none;font:inherit;padding:10px 12px;border-radius:999px;cursor:pointer;color:#0d161f}.hs button[aria-pressed=true]{background:#0d161f;color:#fff}
+@media(max-width:760px){.hero{min-height:0}.hero[data-h]{grid-template-columns:1fr}.hero[data-h] .rt{display:grid;justify-items:start;gap:24px;border:0;padding:0}.hero[data-h=c] .intro{grid-row:auto}.ty small{margin-left:0;text-align:left;width:100%}}</style></head><body>
+<header class="w hero" data-h="a" id="hero"><h1 data-r>Maxime Chassard, <em>product designer et enseignant</em></h1><p class="intro" data-r>Je conçois des interfaces claires pour les startups et les marques, et j'enseigne l'UX/UI.</p><div class="rt" data-r><p class="av">Basé à Paris, disponible pour de nouveaux projets</p><div class="acts"><a class="cta" href="/contact">Lancer la conversation<i></i></a><a class="t2" href="#projets">Voir les projets</a></div></div></header>
+<section class="sec" id="projets" style="padding-top:clamp(96px,12vw,160px)"><div class="w"><div class="hd" data-r><h2 class="h2">Projets</h2><a class="t2" href="/projects">Tous les projets</a></div><div class="ty" id="ty"></div></div></section>
 <div id="S"></div>
 <script src="gal.js"></script><script>(function(){ty.innerHTML=P.slice(0,4).map(function(p,i){var im='<span class="ph"><img src="'+p.i+'" alt=""></span>',w=p.t.split(' '),t=w.length>1?w[0]+' '+im+' '+w.slice(1).join(' '):(i%2?im+' '+p.t:p.t+' '+im);return '<a href="'+p.u+'" data-r>'+t+'<small>'+p.c+' · '+p.k+'<br>'+p.y+'</small></a>'}).join('');
+var in_=hero.querySelector('.intro'),rt=hero.querySelector('.rt');
+function setH(h){hero.dataset.h=h;localStorage.setItem('gal-hero',h);
+ if(h==='a'){rt.prepend(in_)}else if(h==='b'){rt.prepend(in_)}else{hero.insertBefore(in_,rt)}
+ hs.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.h===h)})}
+var hs=document.createElement('div');hs.className='hs';hs.innerHTML='<span>Hero</span><button type="button" data-h="a">A · Deux colonnes</button><button type="button" data-h="b">B · Ligne de base</button><button type="button" data-h="c">C · Disponibilité</button>';document.body.appendChild(hs);
+hs.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setH(b.dataset.h)});
+setH(localStorage.getItem('gal-hero')||'a');
 })()</script></body></html>
