@@ -4,10 +4,10 @@ html[data-foot="1"] .sf>.w,html[data-foot="2"] .sf>.w{display:none}
 html[data-foot] .sfx[data-relief]{--relief:none}
 html[data-foot] .sfx .relief,html[data-foot] .sfx canvas.relief{display:none!important}
 html[data-foot="1"] .nvf,html[data-foot="2"] .nvf{display:block}
-.nvf{position:relative;background:#0d161f;color:#F7FAFC;text-align:left;font:400 15px/1.5 Inter,sans-serif;padding:clamp(48px,6vw,80px) clamp(20px,4vw,56px) 28px;overflow:hidden}
+.nvf{--bg:#0d161f;--fg:#F7FAFC;--mut:rgba(247,250,252,.5);--line:rgba(247,250,252,.16);position:relative;background:#0d161f;color:#F7FAFC;text-align:left;font:400 15px/1.5 Inter,sans-serif;padding:clamp(48px,6vw,80px) clamp(20px,4vw,56px) 28px;overflow:hidden}
 .nvf a{color:inherit;text-decoration:none}
 .nvf-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:32px clamp(24px,4vw,64px);align-items:start}
-.nvf-h{display:flex;gap:8px;font:500 12px/1 Inter,sans-serif;color:rgba(247,250,252,.5);margin:0 0 18px}
+html body .sf .nvf p.nvf-h{display:block;font:500 13px/1 Inter,sans-serif;color:rgba(247,250,252,.5)!important;opacity:1!important;margin:0 0 18px;visibility:visible}
 .nvf-h b{font-weight:500;color:rgba(247,250,252,.35);font-variant-numeric:tabular-nums}
 .nvf-l{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .nvf-l a,.nvf-l span{font-size:clamp(16px,1.4vw,19px);line-height:1.35}
@@ -28,9 +28,15 @@ html[data-foot="1"] .nvf,html[data-foot="2"] .nvf{display:block}
 html[data-foot="1"] .sf{position:sticky;bottom:0;z-index:0;padding:0;background:#0d161f!important}
 html[data-foot="1"] .sf.nvf-pre{position:relative;background:transparent!important}
 html[data-foot="1"] .nvf-pre{position:relative;z-index:1;padding:0;overflow:visible}
-html[data-foot="1"] .nvf-word{display:block;white-space:nowrap;font:500 clamp(96px,16vw,260px)/.86 Figtree,Inter,sans-serif;letter-spacing:-.045em;color:#F7FAFC;margin:clamp(40px,6vw,88px) 0 clamp(18px,2vw,28px);
-  width:max-content;will-change:transform}
-html[data-foot="1"] .nvf-word span{opacity:.32}
+html[data-foot="1"] .nvf{padding-bottom:0}
+html[data-foot="1"] .nvf-mq{overflow:hidden;margin:clamp(32px,4vw,56px) calc(-1*clamp(20px,4vw,56px)) 0;line-height:0}
+html[data-foot="1"] .nvf-word{display:inline-flex;white-space:nowrap;font:500 clamp(96px,16vw,260px)/.8 Figtree,Inter,sans-serif;letter-spacing:-.045em;color:#F7FAFC;
+  padding-bottom:.04em;animation:nvf-mq 150s linear infinite;animation-play-state:paused;will-change:transform}
+html[data-foot="1"] .nvf.nvf-on .nvf-word{animation-play-state:running}
+html[data-foot="1"] .nvf-word span{display:inline-flex;align-items:center;padding-right:.25em}
+html[data-foot="1"] .nvf-word i{display:inline-flex;padding-left:.3em;opacity:.35}
+html[data-foot="1"] .nvf-word i svg{width:.42em;height:.42em}
+@keyframes nvf-mq{to{transform:translateX(-33.333%)}}
 html[data-foot="2"] .nvf-word{display:none}
 
 /* ---- 2 · Carte : « On commence quand ? » se détache en carte arrondie au-dessus du footer sombre ---- */
@@ -53,5 +59,5 @@ html[data-foot="2"] .nvf-bot .nvf-star{display:none}
   html[data-foot="1"] .sf{position:relative}
   
 }
-@media (prefers-reduced-motion:reduce){html[data-foot] .nvf-word,html[data-foot] .sfx,html[data-foot] .sfx .anat{transform:none!important;clip-path:none!important}.nvf-r i{transition:none}}
+@media (prefers-reduced-motion:reduce){html[data-foot] .nvf-word{animation:none!important}html[data-foot] .sfx,html[data-foot] .sfx .anat{transform:none!important;clip-path:none!important}.nvf-r i{transition:none}}
 
