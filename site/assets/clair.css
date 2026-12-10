@@ -1,0 +1,114 @@
+/* ===== Direction « Galerie » : fond clair, encre, sans bleu d'accent =====
+   Chargé sur toutes les pages. Les règles html[data-da=clair] ne touchent que
+   les pages passées en clair (accueil, services, témoignages, à propos, contact,
+   projets, design produit, 404). Les pages projet gardent leurs couleurs. */
+:root{--k-bg:#FAFAFA;--k-ink:#0d161f;--k-mut:rgba(13,22,31,.56);--k-soft:rgba(13,22,31,.06);--k-card:#fff;--k-e:cubic-bezier(.2,.7,.2,1)}
+
+/* ---------- Partout : plus de bleu glace dans les éléments communs ---------- */
+html[data-nav=b] .nav a[aria-current=page]::after{background:currentColor}
+.nvp-menu:hover{background:var(--nv-ivory);color:var(--k-ink)}
+html.nvp-open .nvp-links a:hover,html.nvp-open .nvp-links a:focus-visible,.nvp-links a[aria-current=page],.nvp-foot a:hover{color:#fff}
+.nvf-l a[aria-current=page],.nvf-up:hover{color:#fff}
+.tcta,.tcta:hover{background:var(--nv-ivory);color:var(--k-ink)}
+.tcta:hover{opacity:.86}
+
+/* Bloc « On commence quand ? » : centré, fond clair, bouton encre, sans illustration */
+html[data-foot="1"] .sf.nvf-pre{background:var(--k-bg)!important}
+.sfx.sfx2{background:var(--k-bg)!important;color:var(--k-ink)!important;text-align:center;padding:clamp(120px,14vw,200px) 0!important}
+.sfx.sfx2::before,.sfx.sfx2::after{display:none!important}
+.sfx.sfx2 .sfxg{display:block!important}
+.sfx.sfx2 .sfxf,.sfx.sfx2 .sfe{display:none!important}
+.sfx.sfx2 .sfs{font:500 clamp(56px,8vw,128px)/.94 Figtree,Inter,sans-serif!important;letter-spacing:-.04em!important;color:var(--k-ink)!important;margin:0 auto!important;max-width:none!important}
+.sfx.sfx2 .sfc{display:inline-flex;align-items:center;gap:12px;height:52px;margin-top:48px;padding:0 8px 0 24px!important;border:0!important;border-radius:999px;background:var(--k-ink)!important;color:#fff!important;font:500 15px/1 Inter,sans-serif}
+.sfx.sfx2 .sfc:hover{background:#26313d!important}
+.sfx.sfx2 .sfc .ar{width:36px;height:36px;border-radius:50%;background:#fff!important;color:var(--k-ink)!important;display:grid;place-items:center}
+
+/* ---------- Pages claires ---------- */
+html[data-da=clair],html[data-da=clair] body{background:var(--k-bg)}
+html[data-da=clair] body{color:var(--k-ink)}
+html[data-da=clair][data-foot="1"] #main{background:var(--k-bg)}
+html[data-da=clair] .top,html[data-da=clair] .top.sc{background:transparent!important;color:var(--k-ink)!important;box-shadow:none!important}
+html[data-da=clair] .top.sc{background:rgba(250,250,250,.86)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html[data-da=clair] .tcta{background:var(--k-ink);color:#fff}
+html[data-da=clair] .nvp-menu{background:var(--k-soft);color:var(--k-ink);box-shadow:none}
+html[data-da=clair] .pg.dk,html[data-da=clair] .dk.d0,html[data-da=clair] .dk.d1,html[data-da=clair] .d0,html[data-da=clair] .d1{background:var(--k-bg)!important;color:var(--k-ink)}
+html[data-da=clair] [data-th]:not(.sf):not(.sfx){--bg:var(--k-bg);--fg:var(--k-ink);--mut:var(--k-mut);--line:rgba(13,22,31,.1);--card:var(--k-card);--btn:var(--k-ink);--btnt:#fff}
+
+/* Boutons : encre, pastille ronde blanche */
+html[data-da=clair] .btn,html[data-da=clair] .sx-cta,html[data-da=clair] .btn.tcta{background:var(--k-ink)!important;color:#fff!important;border-color:var(--k-ink)!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-da=clair] .btn:hover,html[data-da=clair] .sx-cta:hover{background:#26313d!important}
+html[data-da=clair] .btn.out{background:transparent!important;color:var(--k-ink)!important;border:1.5px solid var(--k-ink)!important}
+html[data-da=clair] .btn.out:hover{background:var(--k-ink)!important;color:#fff!important}
+
+/* Textes : encre + gris, accents en encre (plus de bleu) */
+html[data-da=clair] .big,html[data-da=clair] .pbig{color:var(--k-mut)!important}
+html[data-da=clair] .big em,html[data-da=clair] .pbig em,html[data-da=clair] .band em,html[data-da=clair] .rv em,html[data-da=clair] .rvf em{color:var(--k-ink)!important}
+html[data-da=clair] .band{color:var(--k-mut)!important}
+html[data-da=clair] .sx2t p,html[data-da=clair] .abtx p,html[data-da=clair] .abd span{color:var(--k-mut)!important}
+html[data-da=clair] .eyebrow{display:none!important}
+
+/* Onglets Projets : texte souligné, plus de pastilles */
+html[data-da=clair] .ptabs{gap:28px}
+html[data-da=clair] .ptabs>*{border:0!important;border-radius:0;padding:8px 0!important;background:none!important;color:var(--k-mut)!important;box-shadow:inset 0 -1.5px 0 transparent;transition:color .2s,box-shadow .2s}
+html[data-da=clair] .ptabs>:hover{color:var(--k-ink)!important}
+html[data-da=clair] .ptabs>[aria-selected="true"],html[data-da=clair] .ptabs>[aria-current]{color:var(--k-ink)!important;box-shadow:inset 0 -1.5px 0 var(--k-ink)}
+html[data-da=clair] .ptabs i{opacity:.5}
+
+/* Cartes projet : étiquette en texte, flèche blanche */
+html[data-da=clair] .bxk{background:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0!important;color:rgba(247,250,252,.78)!important}
+html[data-da=clair] .bxa{background:#fff!important;color:var(--k-ink)!important}
+
+/* Compétences : texte simple, plus de pastilles */
+html[data-da=clair] .skl{gap:8px 24px}
+html[data-da=clair] .skl span{border:0!important;background:none!important;padding:0!important;color:var(--k-ink)!important;font-size:17px}
+
+/* Témoignages : cartes blanches, comme la carte d'avis de l'accueil */
+html[data-da=clair] .rvf blockquote{color:var(--k-ink)!important}
+html[data-da=clair] .rv{background:var(--k-card)!important;border:0!important;box-shadow:0 1px 2px rgba(13,22,31,.04),0 8px 32px rgba(13,22,31,.06)}
+html[data-da=clair] .rv p{color:var(--k-ink)!important}
+html[data-da=clair] .rv figcaption i,html[data-da=clair] .rvf figcaption i{background:var(--k-ink)!important;border:0!important;color:#fff!important}
+html[data-da=clair] .rv figcaption span,html[data-da=clair] .rvf figcaption span{color:var(--k-mut)!important;opacity:1!important}
+html[data-da=clair] .rv figcaption b,html[data-da=clair] .rvf figcaption b{color:var(--k-ink)!important}
+html[data-da=clair] .rvt{color:var(--k-mut)!important;background:none!important;border:0!important;padding:0!important}
+
+/* Contact : formulaire en carte blanche, infos en encre */
+html[data-da=clair] form.wz{background:var(--k-card)!important;border:0!important;box-shadow:0 1px 2px rgba(13,22,31,.04),0 8px 32px rgba(13,22,31,.06);color:var(--k-ink)!important}
+html[data-da=clair] .ci,html[data-da=clair] .ci a,html[data-da=clair] .ci button,html[data-da=clair] .ci-l span{color:var(--k-ink)!important}
+html[data-da=clair] .ci h2,html[data-da=clair] .ci p{color:var(--k-mut)!important}
+html[data-da=clair] .wz-n,html[data-da=clair] .wz-note,html[data-da=clair] .wz-f span,html[data-da=clair] .wz-o small,html[data-da=clair] .wz-done p{color:var(--k-mut)!important}
+html[data-da=clair] .wz-s legend,html[data-da=clair] .wz-o b{color:var(--k-ink)!important}
+html[data-da=clair] .wz-bar i{background:rgba(13,22,31,.12)!important}html[data-da=clair] .wz-bar i.on{background:var(--k-ink)!important}
+html[data-da=clair] .wz-o span{border:0!important;background:var(--k-bg)!important}
+html[data-da=clair] .wz-o span::before{border-color:rgba(13,22,31,.35)!important}
+html[data-da=clair] .wz-o:hover span{background:#F2F3F4!important}
+html[data-da=clair] .wz-o input:checked+span{background:#EEF0F2!important}
+html[data-da=clair] .wz-o input:checked+span::before{border-color:var(--k-ink)!important;background:var(--k-ink)!important;box-shadow:inset 0 0 0 3px #EEF0F2!important}
+html[data-da=clair] .wz-o input:focus-visible+span{outline-color:var(--k-ink)!important}
+html[data-da=clair] .wz-f input,html[data-da=clair] .wz-f textarea{color:var(--k-ink)!important;background:var(--k-bg)!important;border:1px solid transparent!important}
+html[data-da=clair] .wz-f input:focus,html[data-da=clair] .wz-f textarea:focus{border-color:var(--k-ink)!important;background:#fff!important}
+html[data-da=clair] .wz-f input.bad{border-color:#C2410C!important}
+html[data-da=clair] .wz-back{color:var(--k-mut)!important}html[data-da=clair] .wz-back:hover{color:var(--k-ink)!important}
+
+/* Casar Studio (services) : bloc clair, sans trame de points */
+html[data-da=clair] .cz{background:var(--k-bg)!important;color:var(--k-ink)!important}
+html[data-da=clair] .cz::before,html[data-da=clair] .cz::after{display:none!important}
+html[data-da=clair] .czb{background:var(--k-ink)!important;color:#fff!important}
+html[data-da=clair] .czh a{background:var(--k-ink)!important}
+html[data-da=clair] .czf li::before{background:var(--k-ink)!important}
+html[data-da=clair] .czt b{color:var(--k-ink)!important}
+html[data-da=clair] .czp,html[data-da=clair] .czf li{color:var(--k-mut)!important}
+html[data-da=clair] .czs,html[data-da=clair] .czs span{color:var(--k-ink)!important}
+
+/* Services : étiquettes en texte, illustrations en blanc et gris (plus de bleu) */
+html[data-da=clair] .sx2t .n{color:rgba(13,22,31,.24)!important}
+html[data-da=clair] .tagrow{gap:6px 20px;margin-top:20px}
+html[data-da=clair] .tagrow span{border:0!important;padding:0!important;font-size:15px;color:var(--k-ink)}
+html[data-da=clair] .sx2f{background:none!important}
+html[data-da=clair] .sx2c{color:var(--k-ink)!important}
+html[data-da=clair] .anat[data-theme="light"]{--anatomy-paper:#ffffff;--anatomy-card:#ffffff;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+ --anatomy-shade-0:#d9dbde;--anatomy-shade-1:#e3e5e8;--anatomy-shade-2:#eceef0;--anatomy-shade-3:#f4f5f6;
+ --anatomy-lit-top:#0d161f;--anatomy-lit-shade:#26313d;--anatomy-hi:#0d161f;--anatomy-mid:#7d848c;--anatomy-lo:#aeb3b9;--anatomy-faint:#d3d6da;--anatomy-lit:#0d161f;
+ --anatomy-halo:#7d848c;--anatomy-halo-opacity:.28;--anatomy-dot:#0d161f}
+html[data-da=clair] .anat .win[data-lit]>.iso-top,html[data-da=clair] .anat .win[data-lit]>.iso-shade{fill:#0d161f}
+/* « On commence quand ? » centré */
+.sfx.sfx2 .sfxt{text-align:center!important;margin:0 auto!important;max-width:none!important}
