@@ -16,3 +16,4 @@
   var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);var el=e.target,to=+el.dataset.to,t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1400),v=1-Math.pow(1-k,3);el.textContent=Math.round(to*v);if(k<1)requestAnimationFrame(f)})(t0)})},{threshold:.6});
   if(!rm)document.querySelectorAll('[data-to]').forEach(function(el){el.textContent='0';co.observe(el)});
 })();
+

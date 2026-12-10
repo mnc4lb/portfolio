@@ -20,8 +20,8 @@
 .k-cta.wh{background:#fff;color:var(--k-ink)!important}.k-cta.wh:hover{background:#EEF0F2}
 .k-cta.wh i{background:var(--k-ink)}.k-cta.wh i::before{background:#fff}
 .k-t2{display:inline-flex;gap:8px;align-items:center;font:500 15px/1 Inter,sans-serif}
-.k-t2::after{content:"→";transition:transform .2s var(--k-e)}
-.k-t2:hover::after{transform:translateX(3px)}
+.k-t2{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;transition:opacity .2s}
+.k-t2:hover{opacity:.64}
 
 /* hero : un cadre s'ouvre sur le paysage, puis se resserre au scroll */
 html.k-lock{overflow:hidden}
@@ -95,3 +95,9 @@ html.k-lock .top{opacity:0}
   [data-k]{opacity:1;transform:none;transition:none}
   .k-fr,.k-fr img,.k-tx>*{transition:none!important}
 }
+
+/* nav posee sur le hero, sans fond */
+html[data-da=clair] body .top{position:fixed!important;top:0;left:0;right:0;border:0!important;transition:opacity .6s,color .3s,transform .4s cubic-bezier(.2,.7,.2,1),background-color .3s}
+html.k-hero body .top{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* nav alignee sur le h1 */
+html[data-da=clair] body .top>.w{max-width:1600px!important;padding:clamp(14px,1.6vw,24px) clamp(20px,4vw,56px)!important;margin:0 auto!important;width:auto!important}

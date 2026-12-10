@@ -112,3 +112,6 @@ html[data-da=clair] .anat[data-theme="light"]{--anatomy-paper:#ffffff;--anatomy-
 html[data-da=clair] .anat .win[data-lit]>.iso-top,html[data-da=clair] .anat .win[data-lit]>.iso-shade{fill:#0d161f}
 /* « On commence quand ? » centré */
 .sfx.sfx2 .sfxt{text-align:center!important;margin:0 auto!important;max-width:none!important}
+
+/* plus de bouton Me contacter dans le header */
+.top .tcta{display:none!important}
