@@ -27,11 +27,13 @@ html body .sf .nvf p.nvf-h{display:block;font:500 13px/1 Inter,sans-serif;color:
 /* ---- 1 · Révélation : le footer est dessous, la page se soulève ; nom géant qui glisse avec le scroll ---- */
 html[data-foot="1"] .sf{position:sticky;bottom:0;z-index:0;padding:0;background:#0d161f!important}
 html[data-foot="1"] .sf.nvf-pre{position:relative;background:transparent!important}
+/* le contenu passe AU-DESSUS du footer collé en bas : il ne se découvre qu'à la fin */
+html[data-foot="1"] #main{position:relative;z-index:1;background:#0d161f}
 html[data-foot="1"] .nvf-pre{position:relative;z-index:1;padding:0;overflow:visible}
 html[data-foot="1"] .nvf{padding-bottom:0}
 html[data-foot="1"] .nvf-mq{overflow:hidden;margin:clamp(32px,4vw,56px) calc(-1*clamp(20px,4vw,56px)) 0;line-height:0}
 html[data-foot="1"] .nvf-word{display:inline-flex;white-space:nowrap;font:500 clamp(96px,16vw,260px)/.8 Figtree,Inter,sans-serif;letter-spacing:-.045em;color:#F7FAFC;
-  padding-bottom:.04em;animation:nvf-mq 150s linear infinite;animation-play-state:paused;will-change:transform}
+  padding-bottom:.04em;animation:nvf-mq 60s linear infinite;animation-play-state:paused;will-change:transform}
 html[data-foot="1"] .nvf.nvf-on .nvf-word{animation-play-state:running}
 html[data-foot="1"] .nvf-word span{display:inline-flex;align-items:center;padding-right:.25em}
 html[data-foot="1"] .nvf-word i{display:inline-flex;padding-left:.3em;opacity:.35}
