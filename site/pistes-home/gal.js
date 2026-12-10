@@ -10,7 +10,7 @@ window.P=[
 ];
 P.forEach(function(p){p.u='/project-'+p.s;p.i='/assets/projets/'+p.s+'/card.webp'});
 (function(){
-  var V=[['g1-index','Index'],['g2-grille','Grille'],['g3-plein-cadre','Plein cadre'],['g4-planche','Planche'],['g5-split','Colonne fixe'],['g6-defilant','Défilant'],['g7-typo','Typo'],['g8-cartel','Cartel']];
+  var V=[['galerie','★ Galerie'],['g1-index','Index'],['g2-grille','Grille'],['g3-plein-cadre','Plein cadre'],['g4-planche','Planche'],['g5-split','Colonne fixe'],['g6-defilant','Défilant'],['g7-typo','Typo'],['g8-cartel','Cartel']];
   var T=[['#FAFAFA','Blanc cassé'],['#F5F7F9','Blanc froid'],['#EEF0F2','Gris perle']];
   var root=document.documentElement,saved=localStorage.getItem('gal-bg');
   function tone(c){root.style.setProperty('--bg',c);localStorage.setItem('gal-bg',c);document.querySelectorAll('.sw button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.c===c)});var l=document.querySelector('.sw .tl');if(l)l.textContent=T.filter(function(t){return t[0]===c})[0][1]+' '+c}
@@ -33,7 +33,7 @@ P.forEach(function(p){p.u='/project-'+p.s;p.i='/assets/projets/'+p.s+'/card.webp
   // sélecteur
   var cur=location.pathname.split('/').pop().replace(/\.html$/,'');
   var sw=document.createElement('div');sw.className='sw';
-  sw.innerHTML=V.map(function(v,i){return '<a href="'+v[0]+'"'+(cur===v[0]?' aria-current="page"':'')+'>'+(i+1)+' · '+v[1]+'</a>'}).join('')+'<a href="/">Actuel</a><hr>'+T.map(function(t){return '<button type="button" data-c="'+t[0]+'" style="background:'+t[0]+'" aria-label="Fond '+t[1]+'" title="'+t[1]+' '+t[0]+'"></button>'}).join('')+'<span class="tl"></span>';
+  sw.innerHTML=V.map(function(v,i){return '<a href="'+v[0]+'"'+(cur===v[0]?' aria-current="page"':'')+'>'+(i?i+' · ':'')+v[1]+'</a>'}).join('')+'<a href="/">Actuel</a><hr>'+T.map(function(t){return '<button type="button" data-c="'+t[0]+'" style="background:'+t[0]+'" aria-label="Fond '+t[1]+'" title="'+t[1]+' '+t[0]+'"></button>'}).join('')+'<span class="tl"></span>';
   document.body.appendChild(sw);
   sw.addEventListener('click',function(e){var b=e.target.closest('button');if(b)tone(b.dataset.c)});
   tone(saved&&T.some(function(t){return t[0]===saved})?saved:T[0][0]);

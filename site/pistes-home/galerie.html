@@ -1,0 +1,23 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Galerie — maquette homepage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="gal.css"><style>.hero{padding-top:clamp(160px,22vh,240px);padding-bottom:clamp(64px,8vw,96px)}
+.hero h1{font-size:clamp(56px,7vw,112px);line-height:.94;max-width:12ch}
+.hero h1 em{font-style:normal;color:rgba(13,22,31,.5)}
+.hero p{margin-top:40px;font-size:17px;max-width:420px;color:rgba(13,22,31,.68)}
+.acts{margin-top:40px;display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+.band{aspect-ratio:21/9}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:48px}.hd .h2{margin:0}
+.ty a{display:flex;align-items:center;gap:.3em;flex-wrap:wrap;border-top:1px solid var(--line);padding:clamp(16px,2vw,28px) 0;font:500 clamp(44px,7.4vw,128px)/1 Figtree,Inter,sans-serif;letter-spacing:-.04em;transition:color .25s}
+.ty a:last-child{border-bottom:1px solid var(--line)}
+.ty .ph{display:inline-block;height:.72em;aspect-ratio:4/3;flex:none;border-radius:2px}
+.ty small{margin-left:auto;font:400 15px/1.4 Inter,sans-serif;letter-spacing:0;color:var(--mut);text-align:right}
+.ty:hover a{color:rgba(13,22,31,.25)}.ty:hover a:hover{color:var(--ink)}
+@media(max-width:760px){.ty small{margin-left:0;text-align:left;width:100%}}</style></head><body>
+<header class="w hero"><h1 data-r>Maxime Chassard, <em>product designer et enseignant</em></h1><p data-r>Je conçois des interfaces claires pour les startups et les marques, et j'enseigne l'UX/UI.</p><div class="acts" data-r><a class="cta" href="/contact">Lancer la conversation<i></i></a><a class="t2" href="#projets">Voir les projets</a></div></header>
+<div class="w"><div class="ph band" data-r><img src="/assets/projets/sncf-connect/card.webp" alt=""></div></div>
+<section class="sec" id="projets"><div class="w"><div class="hd" data-r><h2 class="h2">Projets</h2><a class="t2" href="/projects">Tous les projets</a></div><div class="ty" id="ty"></div></div></section>
+<div id="S"></div>
+<script src="gal.js"></script><script>(function(){ty.innerHTML=P.slice(0,4).map(function(p,i){var im='<span class="ph"><img src="'+p.i+'" alt=""></span>',w=p.t.split(' '),t=w.length>1?w[0]+' '+im+' '+w.slice(1).join(' '):(i%2?im+' '+p.t:p.t+' '+im);return '<a href="'+p.u+'" data-r>'+t+'<small>'+p.c+' · '+p.k+'<br>'+p.y+'</small></a>'}).join('');
+})()</script></body></html>
