@@ -1,0 +1,57 @@
+/* ===== Pistes de footer (prototype) — 1 Révélation (réf. Casa Momo) · 2 Carte (réf. Sidejob) ===== */
+.nvf{display:none}
+html[data-foot="1"] .sf>.w,html[data-foot="2"] .sf>.w{display:none}
+html[data-foot] .sfx[data-relief]{--relief:none}
+html[data-foot] .sfx .relief,html[data-foot] .sfx canvas.relief{display:none!important}
+html[data-foot="1"] .nvf,html[data-foot="2"] .nvf{display:block}
+.nvf{position:relative;background:#0d161f;color:#F7FAFC;text-align:left;font:400 15px/1.5 Inter,sans-serif;padding:clamp(48px,6vw,80px) clamp(20px,4vw,56px) 28px;overflow:hidden}
+.nvf a{color:inherit;text-decoration:none}
+.nvf-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:32px clamp(24px,4vw,64px);align-items:start}
+.nvf-h{display:flex;gap:8px;font:500 12px/1 Inter,sans-serif;color:rgba(247,250,252,.5);margin:0 0 18px}
+.nvf-h b{font-weight:500;color:rgba(247,250,252,.35);font-variant-numeric:tabular-nums}
+.nvf-l{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.nvf-l a,.nvf-l span{font-size:clamp(16px,1.4vw,19px);line-height:1.35}
+.nvf-l a[aria-current=page]{color:#BCDEFC}
+.nvf-l .nvf-m{color:rgba(247,250,252,.6);font-size:15px}
+.nvf-up{display:inline-flex;align-items:center;gap:10px;font:500 14px/1 Inter,sans-serif;justify-self:end;padding:12px 0}
+.nvf-up svg{width:16px;height:16px}
+.nvf-up:hover{color:#BCDEFC}
+.nvf-bot{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:20px;font:500 13px/1 Inter,sans-serif;color:rgba(247,250,252,.55)}
+.nvf-star{display:inline-flex;color:#F7FAFC}.nvf-star svg{width:34px;height:34px}
+/* lettres qui roulent */
+.nvf-r{position:relative;display:inline-block;overflow:hidden;height:1.35em;line-height:1.35}
+.nvf-r i{font-style:normal;display:inline-block;transition:transform .32s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--k)*14ms)}
+.nvf-r .nvf-r2{position:absolute;left:0;top:100%;white-space:nowrap}
+.nvf a:hover .nvf-r i,.nvf a:focus-visible .nvf-r i{transform:translateY(-100%)}
+
+/* ---- 1 · Révélation : le footer est dessous, la page se soulève ; nom géant qui glisse avec le scroll ---- */
+html[data-foot="1"] .sf{position:sticky;bottom:0;z-index:0;padding:0;background:#0d161f!important}
+html[data-foot="1"] .sf.nvf-pre{position:relative;background:transparent!important}
+html[data-foot="1"] .nvf-pre{position:relative;z-index:1;padding:0;overflow:visible}
+html[data-foot="1"] .nvf-word{display:block;white-space:nowrap;font:500 clamp(96px,16vw,260px)/.86 Figtree,Inter,sans-serif;letter-spacing:-.045em;color:#F7FAFC;margin:clamp(40px,6vw,88px) 0 clamp(18px,2vw,28px);
+  width:max-content;will-change:transform}
+html[data-foot="1"] .nvf-word span{opacity:.32}
+html[data-foot="2"] .nvf-word{display:none}
+
+/* ---- 2 · Carte : « On commence quand ? » se détache en carte arrondie au-dessus du footer sombre ---- */
+html[data-foot="2"] .sf{background:#0d161f!important;padding:0}
+html[data-foot="2"] .sfx{--c:var(--p2,0);clip-path:inset(0 calc(var(--c)*clamp(14px,2.6vw,40px)) calc(var(--c)*clamp(14px,2.6vw,40px)) round 0 0 calc(var(--c)*32px) calc(var(--c)*32px));will-change:clip-path}
+html[data-foot="2"] .sfx .anat{transform:translateY(calc(var(--p2,0)*-28px));transition:none}
+html[data-foot="2"] .nvf{padding-top:clamp(40px,5vw,64px)}
+html[data-foot="2"] .nvf-id{display:flex;align-items:center;gap:14px;font:500 clamp(32px,4vw,56px)/1 Figtree,Inter,sans-serif;letter-spacing:-.03em;margin-bottom:clamp(40px,5vw,64px)}
+html[data-foot="1"] .nvf-id{display:none}
+html[data-foot="2"] .nvf-l:hover a{opacity:.35}
+html[data-foot="2"] .nvf-l a{transition:opacity .2s}
+html[data-foot="2"] .nvf-l:hover a:hover{opacity:1}
+html[data-foot="2"] .nvf-bot .nvf-star{display:none}
+
+@media (max-width:760px){
+  .nvf-cols{grid-template-columns:1fr 1fr}
+  .nvf-up{justify-self:start}
+  .nvf-cols>div:nth-child(3){grid-column:1/-1}
+  .nvf-l a{overflow-wrap:anywhere}
+  html[data-foot="1"] .sf{position:relative}
+  
+}
+@media (prefers-reduced-motion:reduce){html[data-foot] .nvf-word,html[data-foot] .sfx,html[data-foot] .sfx .anat{transform:none!important;clip-path:none!important}.nvf-r i{transition:none}}
+

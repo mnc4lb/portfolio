@@ -1,7 +1,7 @@
 /* Pistes de navigation (prototype) : ?nav=a|b|c, mémorisé entre les pages */
 (function(){
   var html=document.documentElement,top=document.getElementById('topbar');if(!top)return;
-  var q=new URLSearchParams(location.search).get('nav'),v=(q||localStorage.getItem('nvp')||'a').toLowerCase();
+  var q=new URLSearchParams(location.search).get('nav'),v='b';/* piste retenue : B Index sans numéros */
   if(!/^[abc]$/.test(v))v='a';localStorage.setItem('nvp',v);html.setAttribute('data-nav',v);
   var nav=top.querySelector('.nav'),links=[].slice.call(nav.querySelectorAll('a')),logo=top.querySelector('.logo svg'),cta=top.querySelector('.tcta');
   var PV={'/projects':'/assets/projets/sncf-connect/card.webp','/services':'/assets/projets/naturalia/card.webp','/testimonials':'/assets/projets/liora/card.webp','/about':'/assets/hero-bg.jpg','/contact':'/assets/og-image.jpg'};
@@ -27,7 +27,7 @@
 
   /* B · index numéroté + lettres qui roulent */
   links.forEach(function(a,i){var t=a.textContent.trim();var w=function(cls){return '<span class="'+cls+'">'+t.split('').map(function(ch,k){return '<i style="--k:'+k+'">'+(ch===' '?'&nbsp;':ch)+'</i>'}).join('')+'</span>'};
-    a.setAttribute('aria-label',t);a.innerHTML='<span class="nvp-n" aria-hidden="true">0'+(i+1)+'</span><span class="nvp-roll" aria-hidden="true">'+w('nvp-r1')+w('nvp-r2')+'</span>'});
+    a.setAttribute('aria-label',t);a.innerHTML='<span class="nvp-roll" aria-hidden="true">'+w('nvp-r1')+w('nvp-r2')+'</span>'});
 
   /* C · bouton Menu + rideau */
   var mb=el('button','nvp-menu','<span class="nvp-b" aria-hidden="true"></span><span class="nvp-t">Menu</span>');mb.type='button';mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-controls','nvp-sheet');
@@ -35,7 +35,7 @@
   var sh=el('div','nvp-sheet');sh.id='nvp-sheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-label','Menu');
   var ls=el('nav','nvp-links');ls.setAttribute('aria-label','Menu');var pv=el('div','nvp-pv');pv.setAttribute('aria-hidden','true');
   var all=items.concat([{href:'/contact',label:'Contact',cur:location.pathname.replace(/\/$/,'')==='/contact'?'page':null}]);
-  all.forEach(function(it,i){var a=el('a',null,'<small>0'+(i+1)+'</small><span>'+it.label+'</span>');a.href=it.href;a.style.setProperty('--k',i);if(it.cur)a.setAttribute('aria-current',it.cur);a.dataset.pv=it.href;ls.appendChild(a);
+  all.forEach(function(it,i){var a=el('a',null,'<span>'+it.label+'</span>');a.href=it.href;a.style.setProperty('--k',i);if(it.cur)a.setAttribute('aria-current',it.cur);a.dataset.pv=it.href;ls.appendChild(a);
     if(PV[it.href]){var im=el('img');im.alt='';im.loading='lazy';im.decoding='async';im.src=PV[it.href];im.dataset.k=it.href;pv.appendChild(im)}});
   var ft=el('div','nvp-foot','<a href="https://www.linkedin.com/in/maximechassard/" rel="noopener">LinkedIn ↗</a><a href="https://dribbble.com/masha-design" rel="noopener">Dribbble ↗</a><a href="https://www.malt.fr/profile/maximechassard" rel="noopener">Malt ↗</a><a href="https://casar-studio.netlify.app" rel="noopener">Casar Studio ↗</a><span>Paris, disponible pour de nouveaux projets</span>');
   sh.appendChild(ls);sh.appendChild(pv);sh.appendChild(ft);document.body.appendChild(sh);
@@ -55,5 +55,5 @@
   /* Sélecteur de piste (prototype) */
   var sw=el('div','nvp-sw','<b>Nav</b>');[['a','A · Îlot'],['b','B · Index'],['c','C · Rideau']].forEach(function(p){var b=el('button',null,p[1]);b.type='button';b.setAttribute('aria-pressed',p[0]===v);
     b.onclick=function(){localStorage.setItem('nvp',p[0]);var u=new URL(location.href);u.searchParams.set('nav',p[0]);location.href=u.toString()};sw.appendChild(b)});
-  document.body.appendChild(sw);
+  /* sélecteur de nav retiré : choix fait */
 })();
