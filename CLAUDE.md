@@ -17,16 +17,16 @@ Le site est généré par un script Python qui a été PERDU : seul le rendu (HT
 - Commits git seulement après validation. Terminer le message par :
   `Co-Authored-By: Claude <noreply@anthropic.com>`
 
-## Direction artistique en vigueur
+## Direction artistique en vigueur (mise à jour 11 déc. 2026 — détails dans DECISIONS.md)
 - Site minimaliste, élégant, peu de texte, beaucoup de visuels, animations dynamiques mais fines et rapides.
-- Fond sombre unique `#0d161f` ; sections claires ivoire/blanc, JAMAIS de gris. Alternance clair/sombre irrégulière (rythme « R2 » validé).
-- Accent bleu glace `#BCDEFC` (hover `#E7F3FE`, bouton sombre `#242E3A`), réservé aux CTA et parfois à un petit texte d'intro. Pas sur les chiffres.
-- Police : Figtree + Inter. Titres : H1 max 84 px, H2 max 56 px, souvent trop gros → rester sobre. Étiquettes en casse normale, graisses 500.
+- FOND CLAIR partout (#FAFAFA) sauf pages projet (couleurs de chaque marque) et footer sombre #0d161f. Texte encre #0d161f ; secondaire = encre plus transparente.
+- PLUS de bleu glace #BCDEFC en accent. CTA principal = gélule encre (ou blanche sur image) avec rond-flèche.
+- Police : Figtree + Inter. Titres : H1 max 84 px, H2 max 56 px → rester sobre. Étiquettes en casse normale, graisses 500.
 - Rayons concentriques : rayon intérieur = rayon extérieur − padding (− bordure).
-- 3 types de boutons : principal = gélule avec rond-flèche (F3) ; secondaire = texte + flèche sans soulignement (`.tlink.t2`) ; tertiaire = texte souligné sans flèche. Jamais deux fonds ni deux flèches qui cohabitent. Flèche ↗ pour les liens externes.
-- Pas de petit point avant les titres de section, pas de tableaux/quadrillages à traits, pas de listes de « bêtes lignes » (préférer tags avec coche, cartes/bento avec icônes).
-- Pas de hover sur des éléments non cliquables. Pas de boucles d'animation, pas de zoom au survol, pas de boutons magnétiques.
-- Motif au survol = hachures, léger et rare.
+- Flèches avec parcimonie : seulement sur les boutons principaux ; liens texte soulignés sans flèche. Flèche ↗ pour les liens externes. Jamais deux fonds ni deux flèches qui cohabitent.
+- Pas de filets/traits fins (sauf liste de projets typo de l'accueil), pas de tableaux, pas de point avant les titres.
+- Pas de hover sur des éléments non cliquables. Pas de boucles d'animation (exception : nom qui défile dans le footer), pas de zoom au survol, pas de boutons magnétiques.
+- Logo : version organique « A3 Doux courbé » (`outils/logo/logo-a3.svg`).
 - Son discret : musique générative 40 %, aucun son sur les clics ordinaires.
 
 ## Structure
@@ -34,5 +34,6 @@ Pages : home, projects (onglets « Interface / UX-UI » et « Design produit »)
 Footer unique : « On commence quand ? », menu + réseaux sur une ligne, étoile (Logo.svg) en bas à gauche, et la languette « Jouer dans mon bureau » (plan de travail isométrique à objets, sous le footer, discrète).
 
 ## État et suite
-Voir `DECISIONS.md` (historique complet des choix validés) et `INSPIRATIONS.md`.
+Voir `DECISIONS.md` (historique complet des choix validés) et `INSPIRATIONS.md`. Outils (serveur local, captures, générateurs) : `outils/README.md`.
+Branche de test `pistes-home` → https://pistes-home-maximechassard.maxime-chassard.workers.dev/ (vérifier le build via les check-runs GitHub du commit).
 Chantier en cours : rafraîchir l'interface — navigation, footer, hero, look général — avec plus d'originalité (sortir du look « site vibe codé / IA »), plus de motion (WebGL/shaders, Rive, Theatre.js, GL Transitions possibles). Maxime choisit parmi plusieurs axes présentés visuellement.

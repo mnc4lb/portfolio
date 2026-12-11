@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();
+for(const [w,pg] of [[1440,''],[1440,'services'],[390,''],[1440,'project-liora']]){const p=await b.newPage({viewport:{width:w,height:900}});await p.goto('http://localhost:8080/'+pg,{waitUntil:'networkidle'});await p.waitForTimeout(2500);
+console.log(w,pg,await p.evaluate(()=>{const t=document.querySelector('.top'),w=t.querySelector('.w'),l=t.querySelector('.logo svg');const c=getComputedStyle(t),cw=getComputedStyle(w);return {h:t.offsetHeight,pt:c.paddingTop,wh:w.offsetHeight,wpt:cw.paddingTop,minh:cw.minHeight,height:cw.height,logoTop:Math.round(l.getBoundingClientRect().top),logoH:Math.round(l.getBoundingClientRect().height)}}));await p.close()}await b.close()})();

@@ -1,0 +1,32 @@
+<!doctype html><html lang="fr" class="lock"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>4 · Rétrécit — hero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="gal.css"><style>.lock{overflow:visible}
+.sk{height:170vh;position:relative}
+.sk .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.fr{position:absolute;inset:0;clip-path:inset(calc(var(--p,0)*12vh) calc(var(--p,0)*var(--pad)*1.6) calc(var(--p,0)*12vh) calc(var(--p,0)*var(--pad)*1.6) round calc(var(--p,0)*16px));will-change:clip-path}
+.fr img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.08 - var(--p,0)*.08))}
+.fr::after{content:"";position:absolute;inset:0;background:rgba(13,22,31,.38)}
+.tx{position:absolute;left:0;right:0;bottom:0;z-index:2;color:#F7FAFC;padding-bottom:clamp(48px,8vh,96px);display:grid;gap:40px;transform:translateY(calc(var(--p,0)*-6vh));opacity:calc(1 - var(--p,0)*1.4)}
+.tx h1{font-size:clamp(56px,7vw,112px);line-height:.94;max-width:12ch}
+.tx h1 em{font-style:normal;color:rgba(247,250,252,.55)}
+.tx .rt{display:flex;justify-content:space-between;align-items:end;gap:32px;}
+.tx .intro{font-size:17px;max-width:400px;color:rgba(247,250,252,.72)}
+.acts{display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+.tx .cta{background:var(--ice);color:var(--ink)}.tx .cta i{background:var(--ink)}.tx .cta i::before{background:var(--ice)}
+.nv{mix-blend-mode:normal;color:#fff}
+@media(max-width:760px){.tx .rt{display:grid;justify-items:start}}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:56px}.hd .h2{margin:0}
+.ty a{display:flex;align-items:center;gap:.3em;flex-wrap:wrap;border-top:1px solid var(--line);padding:clamp(16px,2vw,28px) 0;font:500 clamp(44px,7.4vw,128px)/1 Figtree,Inter,sans-serif;letter-spacing:-.04em;transition:color .25s}
+.ty a:last-child{border-bottom:1px solid var(--line)}
+.ty .ph{display:inline-block;height:.72em;aspect-ratio:4/3;flex:none;border-radius:2px}
+.ty small{margin-left:auto;font:400 15px/1.4 Inter,sans-serif;letter-spacing:0;color:var(--mut);text-align:right}
+.ty:hover a{color:rgba(13,22,31,.25)}.ty:hover a:hover{color:var(--ink)}
+@media(max-width:760px){.ty small{margin-left:0;text-align:left;width:100%}}</style></head><body>
+<section class="sk" id="sk"><div class="pin"><div class="fr"><img src="/assets/projets/liora/card.webp" alt=""></div><div class="w tx"><h1>Maxime Chassard, <em>product designer et enseignant</em></h1><div class="rt"><p class="intro">Je conçois des interfaces claires pour les startups et les marques, et j'enseigne l'UX/UI.</p><div class="acts"><a class="cta" href="/contact">Lancer la conversation<i></i></a><a class="t2" href="#projets">Voir les projets</a></div></div></div></div></section>
+<section class="sec" id="projets" style="padding-top:clamp(120px,14vw,200px)"><div class="w"><div class="hd" data-r><h2 class="h2">Projets</h2><a class="t2" href="/projects">Tous les projets</a></div><div class="ty" id="ty"></div></div></section>
+<div id="S"></div>
+<script>window.SW=[["h1-logo", "1 · Logo animé"], ["h2-minimal", "2 · Minimal"], ["h3-typo", "3 · Typo XXL"], ["h4-retrecit", "4 · Rétrécit au scroll"], ["h5-ouverture", "5 · Ouverture"], ["h6-forme", "6 · Forme vidéo"], ["h7-cercle", "7 · Cercle"], ["h8-combo", "8 · Ouverture + rétrécit"]];window.REPLAY=1;</script><script src="gal.js"></script><script>(function(){document.documentElement.classList.remove('lock');function u(){var r=sk.getBoundingClientRect(),k=Math.min(1,Math.max(0,-r.top/(sk.offsetHeight-innerHeight)));sk.style.setProperty('--p',k.toFixed(3));document.querySelector('.nv').style.color=k>.05?'#0d161f':'#fff'}addEventListener('scroll',u,{passive:true});u();
+ty.innerHTML=P.slice(0,4).map(function(p,i){var im='<span class="ph"><img src="'+p.i+'" alt=""></span>',w=p.t.split(' '),t=w.length>1?w[0]+' '+im+' '+w.slice(1).join(' '):(i%2?im+' '+p.t:p.t+' '+im);return '<a href="'+p.u+'" data-r>'+t+'<small>'+p.c+' · '+p.k+'<br>'+p.y+'</small></a>'}).join('');
+})()</script></body></html>

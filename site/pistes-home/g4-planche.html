@@ -1,0 +1,19 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>4 · Planche — maquette homepage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="gal.css"><style>.hero h1 em{font-style:normal;color:rgba(13,22,31,.32)}
+.hero{padding-top:clamp(160px,22vh,240px);padding-bottom:clamp(64px,8vw,96px)}
+.hero h1{font-size:clamp(48px,6vw,96px);line-height:.96;max-width:14ch}
+.hero p{margin-top:32px;font-size:17px;color:var(--mut);max-width:420px}
+.pl{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,24px);row-gap:40px}
+.pl .ph{aspect-ratio:4/5}
+.pl .cap{font-size:14px;margin-top:10px;flex-direction:column;gap:2px}
+.pl a:first-child{grid-column:span 2;grid-row:span 2}.pl a:first-child .ph{aspect-ratio:auto;height:calc(100% - 52px)}
+@media(max-width:760px){.pl{grid-template-columns:1fr 1fr}.pl a:first-child{grid-row:auto}.pl a:first-child .ph{aspect-ratio:4/3;height:auto}}</style></head><body>
+<header class="w hero"><h1 data-r>Maxime Chassard, <em>product designer et enseignant</em></h1><p data-r>Je conçois des interfaces claires pour les startups et les marques, et j'enseigne l'UX/UI.</p></header>
+<section class="w"><div class="pl" id="pl"></div></section>
+<div id="S"></div>
+<script src="gal.js"></script><script>(function(){var ex=[{t:'Verre à insert',c:'Design industriel',y:2026,u:'/design-verre-a-insert',i:'/assets/verre-famille.webp'}];
+pl.innerHTML=P.concat(ex).map(function(p){return '<a href="'+p.u+'" data-r><div class="ph"><img src="'+p.i+'" alt="'+p.t+'"></div><div class="cap"><b>'+p.t+'</b><span>'+p.c+' · '+p.y+'</span></div></a>'}).join('');
+})()</script></body></html>

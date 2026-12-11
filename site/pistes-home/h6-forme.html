@@ -1,0 +1,40 @@
+<!doctype html><html lang="fr" class="lock"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>6 · Forme vidéo — hero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="gal.css"><style>.hb{min-height:100vh;padding-top:clamp(140px,20vh,200px);padding-bottom:clamp(56px,8vh,96px);display:grid;gap:48px;align-content:end}
+.hb h1{font-size:clamp(56px,7vw,112px);line-height:.94;max-width:12ch}
+.hb h1 em{font-style:normal;color:rgba(13,22,31,.24)}
+.rt{display:flex;justify-content:space-between;align-items:end;gap:32px;}
+.intro{font-size:17px;max-width:400px;color:rgba(13,22,31,.5)}
+.acts{display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+.lock{overflow:hidden}
+.ov{position:fixed;inset:0;z-index:80}
+@media(max-width:760px){.rt{display:grid;justify-items:start;gap:24px}}
+.hs6{min-height:100vh;display:grid;grid-template-columns:6fr 5fr;gap:clamp(32px,5vw,80px);align-items:center;padding-top:96px;padding-bottom:64px}
+.hs6 h1{font-size:clamp(52px,6vw,96px);line-height:.94}.hs6 h1 em{font-style:normal;color:rgba(13,22,31,.24)}
+.hs6 .intro{margin:40px 0}
+.sh{overflow:hidden;position:relative;aspect-ratio:180/181;width:100%;max-width:620px;justify-self:end}
+.sh .m{overflow:hidden;position:absolute;inset:0;-webkit-mask:url(star.svg) center/contain no-repeat;mask:url(star.svg) center/contain no-repeat;animation:rot 60s linear infinite}
+.sh img{position:absolute;inset:-10%;width:120%;height:120%;object-fit:cover;opacity:0;transition:opacity 1.2s;animation:rot 60s linear infinite reverse}
+.sh img.on{opacity:1}
+@keyframes rot{to{transform:rotate(360deg)}}
+.hs6>*{opacity:0;transform:translateY(16px);transition:opacity .9s var(--e),transform .9s var(--e)}
+.done .hs6>*{opacity:1;transform:none}.done .hs6>*+*{transition-delay:.15s}
+@media(max-width:760px){.hs6{grid-template-columns:1fr}.sh{max-width:320px;justify-self:center}}
+@media(prefers-reduced-motion:reduce){.sh .m,.sh img{animation:none}}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:56px}.hd .h2{margin:0}
+.ty a{display:flex;align-items:center;gap:.3em;flex-wrap:wrap;border-top:1px solid var(--line);padding:clamp(16px,2vw,28px) 0;font:500 clamp(44px,7.4vw,128px)/1 Figtree,Inter,sans-serif;letter-spacing:-.04em;transition:color .25s}
+.ty a:last-child{border-bottom:1px solid var(--line)}
+.ty .ph{display:inline-block;height:.72em;aspect-ratio:4/3;flex:none;border-radius:2px}
+.ty small{margin-left:auto;font:400 15px/1.4 Inter,sans-serif;letter-spacing:0;color:var(--mut);text-align:right}
+.ty:hover a{color:rgba(13,22,31,.25)}.ty:hover a:hover{color:var(--ink)}
+@media(max-width:760px){.ty small{margin-left:0;text-align:left;width:100%}}</style></head><body>
+<header class="w hs6" id="hero"><div><h1>Maxime Chassard, <em>product designer et enseignant</em></h1><p class="intro">Je conçois des interfaces claires pour les startups et les marques, et j'enseigne l'UX/UI.</p><div class="acts"><a class="cta" href="/contact">Lancer la conversation<i></i></a><a class="t2" href="#projets">Voir les projets</a></div></div><div class="sh" aria-hidden="true"><div class="m" id="mk"></div></div></header>
+<section class="sec" id="projets" style="padding-top:clamp(120px,14vw,200px)"><div class="w"><div class="hd" data-r><h2 class="h2">Projets</h2><a class="t2" href="/projects">Tous les projets</a></div><div class="ty" id="ty"></div></div></section>
+<div id="S"></div>
+<script>window.SW=[["h1-logo", "1 · Logo animé"], ["h2-minimal", "2 · Minimal"], ["h3-typo", "3 · Typo XXL"], ["h4-retrecit", "4 · Rétrécit au scroll"], ["h5-ouverture", "5 · Ouverture"], ["h6-forme", "6 · Forme vidéo"], ["h7-cercle", "7 · Cercle"], ["h8-combo", "8 · Ouverture + rétrécit"]];window.REPLAY=1;</script><script src="gal.js"></script><script>(function(){var R=document.documentElement,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;history.scrollRestoration='manual';scrollTo(0,0);
+function at(ms,f){setTimeout(f,rm?0:ms)}function done(){R.classList.remove('lock');R.classList.add('done')}mk.innerHTML=P.slice(0,5).map(function(p,i){return '<img src="'+p.i+'" alt=""'+(i?'':' class="on"')+'>'}).join('');var ims=mk.querySelectorAll('img'),n=0;
+if(!rm)setInterval(function(){ims[n].classList.remove('on');n=(n+1)%ims.length;ims[n].classList.add('on')},2800);at(60,done);
+ty.innerHTML=P.slice(0,4).map(function(p,i){var im='<span class="ph"><img src="'+p.i+'" alt=""></span>',w=p.t.split(' '),t=w.length>1?w[0]+' '+im+' '+w.slice(1).join(' '):(i%2?im+' '+p.t:p.t+' '+im);return '<a href="'+p.u+'" data-r>'+t+'<small>'+p.c+' · '+p.k+'<br>'+p.y+'</small></a>'}).join('');
+})()</script></body></html>
