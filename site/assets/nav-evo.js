@@ -5,7 +5,12 @@
   var P={a:'Îlot central',b:'Coin',c:'Barre'};
   var q=(location.search.match(/[?&]nav=([abc])/)||[])[1];
   try{if(q)sessionStorage.setItem('ve',q);q=q||sessionStorage.getItem('ve')}catch(e){}
-  var piste=P[q]?q:'a';
+  var piste=P[q]?q:'b';
+  var V={1:'Carte',2:'Éclosion',3:'Éventail',4:'Typo-image',5:'Goutte'};
+  var qv=(location.search.match(/[?&]v=([1-5])/)||[])[1];
+  try{if(qv)sessionStorage.setItem('vv',qv);qv=qv||sessionStorage.getItem('vv')}catch(e){}
+  var bv=V[qv]?qv:'1';
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mob=matchMedia('(max-width:760px)');
   html.setAttribute('data-evo',piste);
 
@@ -33,7 +38,7 @@
       '<div class="gel-t"><span class="gel-ti" aria-live="polite"><b></b></span><span class="gel-st"></span></div>'+
       '<button class="gel-pr" type="button" aria-label="Morceau précédent">'+IC.pr+'</button>'+
       '<button class="gel-nx" type="button" aria-label="Morceau suivant">'+IC.nx+'</button>'+
-      '<div class="gel-v"><button class="gel-mu" type="button" aria-label="Couper le son">'+IC.vo+'</button><input type="range" min="0" max="100" step="1" aria-label="Volume"></div>';
+      '<div class="gel-v"><button class="gel-mu" type="button" aria-label="Couper le son">'+IC.vo+'</button><span class="gel-bars" aria-hidden="true">'+'<i></i>'.repeat(10)+'</span><input type="range" min="0" max="100" step="1" aria-label="Volume"></div>';
     var S=window.MCS;
     if(S){g.querySelector('.gel-pp').onclick=function(){S.toggle()};
       g.querySelector('.gel-pr').onclick=function(){S.prev()};
@@ -47,7 +52,7 @@
       g.classList.toggle('on',s.playing);g.classList.toggle('mut',s.vol===0);
       g.querySelector('.gel-pp').setAttribute('aria-label',s.playing?'Pause':'Lecture');
       g.querySelector('.gel-mu').setAttribute('aria-label',s.vol===0?'Remettre le son':'Couper le son');
-      var r=g.querySelector('input');r.value=s.vol;r.style.setProperty('--p',s.vol+'%');
+      g.querySelectorAll('.gel-bars i').forEach(function(b,i){b.classList.toggle('on',(i+1)*10<=s.vol+4)});var r=g.querySelector('input');r.value=s.vol;r.style.setProperty('--p',s.vol+'%');
       g.querySelector('.gel-st').textContent='Musique générative · '+(s.idx+1)+'/'+s.count;
       var ti=g.querySelector('.gel-ti'),b=ti.querySelector('b:not(.out)');
       if(!b.textContent){b.textContent=s.title}
@@ -62,13 +67,24 @@
   btn.type='button';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','nve-in');
   var inn=el('div','nve-in');inn.id='nve-in';
   var links=el('nav','nve-l');links.setAttribute('aria-label','Menu');
-  L.forEach(function(it){var a=el('a',null,roll(it[1]));a.href=it[0];a.setAttribute('aria-label',it[1]);a.dataset.ve=it[0];if(here===it[0])a.setAttribute('aria-current','page');links.appendChild(a)});
+  L.forEach(function(it){var a=el('a',null,(bv==='4'&&piste==='b')?'<span class="nve-tx">'+it[1]+'</span>':roll(it[1]));a.style.setProperty('--img','url('+PV[it[0]]+')');a.href=it[0];a.setAttribute('aria-label',it[1]);a.dataset.ve=it[0];if(here===it[0])a.setAttribute('aria-current','page');links.appendChild(a)});
   var pv=el('div','nve-pv');pv.setAttribute('aria-hidden','true');
   L.forEach(function(it){var im=el('img');im.alt='';im.loading='lazy';im.decoding='async';im.src=PV[it[0]];im.dataset.ve=it[0];pv.appendChild(im)});
   var grid=el('div','nve-g');grid.appendChild(links);grid.appendChild(pv);grid.style.setProperty('--k',0);
   var meta=el('div','nve-m',SOC+(SPOTIFY?'<a href="'+SPOTIFY+'" rel="noopener">Playlist Spotify ↗</a>':'')+'<span>Paris, disponible pour de nouveaux projets</span>');meta.style.setProperty('--k',1);
   var g1=gel();g1.style.setProperty('--k',2);
   inn.appendChild(grid);inn.appendChild(meta);inn.appendChild(g1);
+  /* B5 Goutte : point qui suit le survol */
+  var drop=el('span','nve-drop');drop.setAttribute('aria-hidden','true');links.appendChild(drop);
+  function dropTo(a){if(!a)return;drop.style.top=(a.offsetTop+a.offsetHeight/2-6)+'px';drop.classList.add('on','mv');clearTimeout(drop._t);drop._t=setTimeout(function(){drop.classList.remove('mv')},220)}
+  links.addEventListener('mouseover',function(e){dropTo(e.target.closest('a'))});
+  links.addEventListener('focusin',function(e){dropTo(e.target.closest('a'))});
+  /* B3 Éventail : une main de cartes, la musique est la dernière carte */
+  var fan=el('div','fan');
+  L.forEach(function(it){var a=el('a','fc','<img alt="" loading="lazy" decoding="async" src="'+PV[it[0]]+'"><span>'+it[1]+'</span>');a.href=it[0];if(here===it[0])a.setAttribute('aria-current','page');fan.appendChild(a)});
+  var fm=el('div','fc fc-m','<span class="fc-k">Musique</span>');fm.appendChild(gel());fan.appendChild(fm);
+  inn.appendChild(fan);
+  var veil=el('div','ve-veil');veil.setAttribute('aria-hidden','true');document.body.appendChild(veil);
 
   /* piste C : barre de liens + panneaux (aperçu de la page / musique) */
   var bar=el('div','nve-bar');bar.setAttribute('role','navigation');bar.setAttribute('aria-label','Navigation principale');
@@ -79,6 +95,7 @@
   var pm=el('div','nve-pn');pm.dataset.ve='music';pm.appendChild(gel());pm.appendChild(el('div','nve-m',SOC+(SPOTIFY?'<a href="'+SPOTIFY+'" rel="noopener">Playlist Spotify ↗</a>':'')));inn.appendChild(pm);
 
   card.appendChild(btn);card.appendChild(bar);card.appendChild(inn);w.appendChild(card);top.appendChild(w);
+  if(piste==='b'||piste==='c')w.appendChild(btn);
   if(window.MCS)window.MCS.on(paintGel);
 
   /* ---- géométrie : gélule fermée alignée sur le logo ---- */
@@ -90,7 +107,10 @@
     card.style.setProperty('--ny',0);w.style.setProperty('--ny',Math.max(8,ny)+'px');
     w.style.setProperty('--nx',(cs?parseFloat(cs.paddingRight):40)+(wr?(top.clientWidth-wr.getBoundingClientRect().right):0)+'px');
     var pw=isC()?bar.offsetWidth:btn.offsetWidth;card.style.setProperty('--pw',pw+'px');
-    html.setAttribute('data-evo',piste==='c'&&mob.matches?'b':piste);
+    var ev=piste==='c'&&mob.matches?'b':piste;html.setAttribute('data-evo',ev);
+    if(ev==='b'&&piste==='b')html.setAttribute('data-bv',bv==='3'&&mob.matches?'1':bv);else html.removeAttribute('data-bv');
+    var cs2=[].slice.call(fan.children),n=cs2.length,step=Math.max(96,Math.min(150,(innerWidth-300)/n));
+    cs2.forEach(function(c,j){var i=n-1-j,d=i-(n-1)/2;c.style.setProperty('--x',(i*step)+'px');c.style.setProperty('--y',(64+d*d*7)+'px');c.style.setProperty('--r',(-d*3.2)+'deg');c.style.setProperty('--d',(i*40)+'ms');c.style.zIndex=n-i});
   }
   geo();addEventListener('resize',geo);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(geo);
 
@@ -99,7 +119,19 @@
     bar.querySelectorAll('[data-ve]').forEach(function(a){a.classList.toggle('cur',a.dataset.ve===k)});
     pv.querySelectorAll('img').forEach(function(i){i.classList.toggle('on',i.dataset.ve===k)});
     mb.setAttribute('aria-expanded',k==='music'&&html.classList.contains('nve-open')?'true':'false')}
-  function open(o){html.classList.toggle('nve-open',o);btn.setAttribute('aria-expanded',o);btn.querySelector('.nve-t').textContent=o?'Fermer':'Menu';
+  var K=.5523,anim=null;
+  function rr(x1,y1,x2,y2,a,b,c,d){var f=function(v){return Math.round(v*10)/10};
+    return 'path("M'+f(x1+a)+','+f(y1)+' L'+f(x2-b)+','+f(y1)+' C'+f(x2-b+b*K)+','+f(y1)+' '+f(x2)+','+f(y1+b-b*K)+' '+f(x2)+','+f(y1+b)+' L'+f(x2)+','+f(y2-c)+' C'+f(x2)+','+f(y2-c+c*K)+' '+f(x2-c+c*K)+','+f(y2)+' '+f(x2-c)+','+f(y2)+' L'+f(x1+d)+','+f(y2)+' C'+f(x1+d-d*K)+','+f(y2)+' '+f(x1)+','+f(y2-d+d*K)+' '+f(x1)+','+f(y2-d)+' L'+f(x1)+','+f(y1+a)+' C'+f(x1)+','+f(y1+a-a*K)+' '+f(x1+a-a*K)+','+f(y1)+' '+f(x1+a)+','+f(y1)+' Z")'}
+  function goo(o){if(html.getAttribute('data-bv')!=='5'||reduce||!card.animate)return;
+    var W=card.offsetWidth,H=card.offsetHeight,pw=btn.offsetWidth,m=function(v,a,b){return Math.min(v,a/2,b/2)};
+    var P0=rr(W-pw,0,W,44,22,22,22,22),
+        P1=rr(W-pw-24,0,W,H*.5,22,22,m(46,pw+24,H*.5),m(70,pw+24,H*.5)),
+        P2=rr(W*.12,0,W,H*.94,m(110,W*.88,H*.94),28,m(70,W*.88,H*.94),m(150,W*.88,H*.94)),
+        P3=rr(0,0,W,H,28,28,28,28);
+    if(anim)anim.cancel();
+    anim=card.animate(o?[{clipPath:P0},{clipPath:P1,offset:.35,easing:'cubic-bezier(.4,0,.2,1)'},{clipPath:P2,offset:.72},{clipPath:P3}]:[{clipPath:P3},{clipPath:P1,offset:.6},{clipPath:P0}],
+      {duration:o?760:460,easing:o?'cubic-bezier(.3,.7,.2,1)':'cubic-bezier(.6,0,.4,1)',fill:'forwards'});}
+  function open(o){goo(o);html.classList.toggle('nve-open',o);btn.setAttribute('aria-expanded',o);btn.querySelector('.nve-t').textContent=o?'Fermer':'Menu';
     if(!o){bar.querySelectorAll('.cur').forEach(function(a){a.classList.remove('cur')});mb.setAttribute('aria-expanded','false')}}
   show((L.filter(function(i){return i[0]===here})[0]||L[0])[0]);bar.querySelectorAll('.cur').forEach(function(a){a.classList.remove('cur')});
   btn.addEventListener('click',function(){open(!html.classList.contains('nve-open'))});
@@ -113,13 +145,13 @@
   mb.addEventListener('click',function(){if(html.classList.contains('nve-open')&&mb.classList.contains('cur'))open(false);else cOpen('music')});
   card.addEventListener('mouseleave',function(){if(!isC()||!fine)return;var cur=bar.querySelector('.cur');if(cur&&cur.dataset.ve==='music')return;tm=setTimeout(function(){open(false)},260)});
   card.addEventListener('mouseenter',function(){clearTimeout(tm)});
-  document.addEventListener('click',function(e){if(html.classList.contains('nve-open')&&!card.contains(e.target))open(false)});
-  addEventListener('keydown',function(e){if(e.key==='Escape'&&html.classList.contains('nve-open')){var f=card.contains(document.activeElement);open(false);if(f)(isC()?mb:btn).focus()}});
-  card.addEventListener('focusout',function(e){if(e.relatedTarget&&!card.contains(e.relatedTarget))open(false)});
+  document.addEventListener('click',function(e){if(html.classList.contains('nve-open')&&!e.target.closest('.nve-btn,.nve-g,.nve-m,.gel,.nve-bar,.nve-pn,.fc'))open(false)});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&html.classList.contains('nve-open')){var f=w.contains(document.activeElement);open(false);if(f)(isC()?mb:btn).focus()}});
+  w.addEventListener('focusout',function(e){if(e.relatedTarget&&!w.contains(e.relatedTarget))open(false)});
   var y0=scrollY;addEventListener('scroll',function(){if(html.classList.contains('nve-open')&&Math.abs(scrollY-y0)>80)open(false);if(!html.classList.contains('nve-open'))y0=scrollY},{passive:true});
 
   /* ---- sélecteur de piste (test) ---- */
-  var sw=el('nav','ve-sw');sw.setAttribute('aria-label','Pistes de navigation (test)');sw.appendChild(el('span',null,'Piste'));
-  Object.keys(P).forEach(function(k){var a=el('a',null,k.toUpperCase()+' · '+P[k]);a.href='?nav='+k;if(k===piste)a.setAttribute('aria-current','true');sw.appendChild(a)});
+  var sw=el('nav','ve-sw');sw.setAttribute('aria-label','Variantes de navigation (test)');sw.appendChild(el('span',null,'Coin'));
+  Object.keys(V).forEach(function(k){var a=el('a',null,k+' · '+V[k]);a.href='?nav=b&v='+k;if(piste==='b'&&k===bv)a.setAttribute('aria-current','true');sw.appendChild(a)});
   document.body.appendChild(sw);
 })();
