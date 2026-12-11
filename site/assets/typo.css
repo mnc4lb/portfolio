@@ -1,0 +1,63 @@
+/* ===== Échelle typographique et finitions (audit Apple HIG + Emil Kowalski, 11 déc. 2026) =====
+   Une seule échelle pour tout le site. La hiérarchie vient de la taille + de la graisse + de l'interlignage
+   ensemble, pas de la taille seule. Grands titres : approche serrée ; petits textes : approche neutre. */
+:root{
+  --ty-hero:clamp(44px,5.4vw,80px);   /* H1 de l'accueil, le seul très grand titre */
+  --ty-d:clamp(40px,4.4vw,64px);      /* H1 des pages */
+  --ty-1:clamp(30px,3.2vw,48px);      /* H2 de section */
+  --ty-2:clamp(22px,2vw,28px);        /* H3, titres de cartes */
+  --ty-3:clamp(19px,1.5vw,22px);      /* sous-titres, petits titres */
+  --ty-lead:clamp(20px,1.9vw,26px);   /* chapeaux */
+  --ty-num:clamp(36px,3.4vw,52px);    /* chiffres clés */
+  --k-mut:rgba(13,22,31,.62);         /* texte secondaire : 5,0:1 sur #FAFAFA (était 4,15:1) */
+}
+
+/* Héros de l'accueil */
+html body .k-tx h1{font-size:var(--ty-hero);line-height:1;letter-spacing:-.035em;max-width:14ch}
+html body .k-tx h1 em{color:rgba(247,250,252,.72)}
+
+/* H1 des pages (titres lettre par lettre) */
+html body h1.pt,html body h1.pt.pn,html body h1.pt.pxl{font-size:var(--ty-d)!important;line-height:1.02!important;letter-spacing:-.035em!important}
+html body .pt.sm,html body .pt.sm span{font-size:var(--ty-1)!important;letter-spacing:-.03em!important;line-height:1.04!important}
+
+/* H2 de section */
+html body .k-h2,html body .cs-t h2,html body h2.dph,html body h2.czt,html body .tr2 .tr-h,html body .tr-h{font-size:var(--ty-1)!important;line-height:1.08!important;letter-spacing:-.025em!important}
+html body .k-h2{margin-bottom:40px!important}
+html body .dp1 .k-h2{margin-bottom:24px!important}
+
+/* Signatures typographiques : restent les plus grandes après le héros, mais sans excès */
+html body .k-ty a{font-size:clamp(36px,4.4vw,64px)!important;letter-spacing:-.035em!important}
+html body .sf .sfs,html body .sfx.sfx2 .sfs{font-size:clamp(40px,5vw,72px)!important;letter-spacing:-.035em!important;line-height:1!important}
+html body p.band{font-size:clamp(30px,3.4vw,52px)!important;line-height:1.08!important;letter-spacing:-.03em!important}
+
+/* Chapeaux et citations */
+html body p.big,html body p.big.pbig,html body p.big.kpx{font-size:var(--ty-lead)!important;line-height:1.35!important;letter-spacing:-.012em!important}
+html body blockquote,html body .k-qw blockquote,html body .rvf blockquote{font-size:clamp(24px,2.4vw,34px)!important;line-height:1.25!important;letter-spacing:-.018em!important}
+html body form.wz legend{font-size:clamp(26px,2.6vw,36px)!important;letter-spacing:-.02em!important;line-height:1.15!important}
+
+/* H3 et titres de cartes */
+html body .bxm h3,html body .sx2t h2,html body .abd strong{font-size:var(--ty-2)!important;line-height:1.15!important;letter-spacing:-.015em!important}
+html body .vb h3,html body li>div>b{font-size:var(--ty-3)!important;line-height:1.25!important;letter-spacing:-.01em!important}
+
+/* Chiffres clés : même taille partout, chiffres à chasse fixe */
+html body .tr-n,html body ul.res>li>b,html body .sx2t .n,html body ul.tl2>li>b,html body .wz-done b{font-size:var(--ty-num)!important;line-height:1!important;letter-spacing:-.03em!important;font-variant-numeric:tabular-nums}
+
+/* Texte courant : 17–19 px, interlignage confortable, lignes de 65 caractères max */
+html body .cs-p p{font-size:clamp(17px,1.3vw,19px)!important;line-height:1.6!important;max-width:65ch}
+html body ol.res>li{font-size:clamp(18px,1.4vw,20px)!important;line-height:1.4!important}
+
+/* Liens texte : zone cliquable d'au moins 44 px de haut sans changer le rendu */
+.k-t2{position:relative}
+.k-t2::before{content:"";position:absolute;left:-8px;right:-8px;top:50%;height:44px;transform:translateY(-50%)}
+
+/* Retour immédiat à l'appui */
+.k-cta,.gel button{transition-property:background-color,opacity,transform;transition-duration:.16s;transition-timing-function:cubic-bezier(.23,1,.32,1)}
+.k-cta:active,.gel button:active{transform:scale(.97)}
+.nve-btn::before{transition:transform .16s cubic-bezier(.23,1,.32,1),opacity .3s,background-color .3s,box-shadow .3s}
+.nve-btn:active::before{transform:scale(.97)}
+
+/* Transparence réduite : le verre devient plein */
+@media (prefers-reduced-transparency:reduce){
+  html[data-ms="2"]:not(.nve-open)[data-evo=b] .nve-btn::before{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#E7E8EA!important}
+  html[data-ms="2"].ve-hero:not(.nve-open)[data-evo=b] .nve-btn::before{background:rgba(13,22,31,.82)!important}
+}

@@ -270,14 +270,14 @@ html[data-bv="1"] .nve-w{transition:filter .5s}
 .nve-in{transition:visibility 0s .62s}
 
 /* contenu : sort d'abord (rapide), entre ensuite lien par lien */
-.nve-in>*{opacity:0;transform:translateY(8px);transition:opacity .16s ease-in,transform .2s ease-in}
+.nve-in>*{opacity:0;transform:translateY(8px);transition:opacity .16s cubic-bezier(.23,1,.32,1),transform .2s cubic-bezier(.23,1,.32,1)}
 html.nve-open .nve-in>*{opacity:1;transform:none;transition:opacity .5s ease-out,transform .8s var(--ve-out);transition-delay:calc(.2s + var(--k,0)*60ms)}
 .nve-in>.nve-g{opacity:1!important;transform:none!important}
-.nve-l a{opacity:0;transform:translateY(14px);transition:opacity .14s ease-in,transform .2s ease-in}
+.nve-l a{opacity:0;transform:translateY(14px);transition:opacity .14s cubic-bezier(.23,1,.32,1),transform .2s cubic-bezier(.23,1,.32,1)}
 html.nve-open .nve-l a{opacity:1;transform:none;transition:opacity .45s ease-out,transform .8s var(--ve-out);transition-delay:calc(.12s + var(--i,0)*45ms)}
 html.nve-open .nve-l:hover a{opacity:.38;transition:opacity .25s;transition-delay:0s}
 html.nve-open .nve-l a:hover,html.nve-open .nve-l a:focus-visible{opacity:1}
-html[data-evo=b] .nve-pv{opacity:0;transform:scale(1.04);transition:opacity .16s,transform .3s ease-in}
+html[data-evo=b] .nve-pv{opacity:0;transform:scale(1.04);transition:opacity .16s,transform .25s cubic-bezier(.23,1,.32,1)}
 html.nve-open[data-evo=b] .nve-pv{opacity:1;transform:none;transition:opacity .5s ease-out .2s,transform 1s var(--ve-out) .1s}
 html[data-evo=b] .nve-pv img{transition:opacity .4s ease}
 
