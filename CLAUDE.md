@@ -36,4 +36,4 @@ Footer unique : « On commence quand ? », menu + réseaux sur une ligne, étoil
 ## État et suite
 Voir `DECISIONS.md` (historique complet des choix validés) et `INSPIRATIONS.md`. Outils (serveur local, captures, générateurs) : `outils/README.md`.
 Branche de test `pistes-home` → https://pistes-home-maximechassard.maxime-chassard.workers.dev/ (vérifier le build via les check-runs GitHub du commit).
-Chantier en cours : rafraîchir l'interface — navigation, footer, hero, look général — avec plus d'originalité (sortir du look « site vibe codé / IA »), plus de motion (WebGL/shaders, Rive, Theatre.js, GL Transitions possibles). Maxime choisit parmi plusieurs axes présentés visuellement.
+Fait le 11 déc. 2026 : nav « Coin · Carte » + gélule musique, footer, section « Je transmets », héros « Collines dans la brume » (voir DECISIONS.md). Chantier en cours : rafraîchir l'interface — navigation, footer, hero, look général — avec plus d'originalité (sortir du look « site vibe codé / IA »), plus de motion (WebGL/shaders, Rive, Theatre.js, GL Transitions possibles). Maxime choisit parmi plusieurs axes présentés visuellement.

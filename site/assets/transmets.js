@@ -4,7 +4,7 @@
   var h=document.querySelector('.k-trh');if(!h)return;
   var sec=h.closest('section');sec.id='transmets';
   var P={0:'Actuelle',5:'Mix pêche clair',6:'Mix pêche',7:'Mix sable',1:'Encre',2:'Liora',3:'Bento',4:'Chiffre géant'};
-  var t=(location.search.match(/[?&]tr=([0-7])/)||[])[1]||'5';
+  var t='5';
   var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var N=[{n:35,s:'+',l:'masterclasses UX chez Liora'},{n:1000,s:'+',l:'apprenants formés chez Liora'},{n:2,s:' h',l:'par session, UX/UI et Figma'}];
   var T='Je transmets ce que je pratique';
@@ -46,20 +46,4 @@
   }
   addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 
-  /* sélecteur (test) */
-  var sw=document.createElement('nav');sw.className='ve-sw tr-sw';sw.setAttribute('aria-label','Pistes « Je transmets » (test)');
-  sw.innerHTML='<span>Transmettre</span>'+['0','5','6','7','1','2','3','4'].map(function(k){return '<a href="?tr='+k+'#transmets"'+(k===t?' aria-current="true"':'')+'>'+(k==='0'?'':k+' · ')+P[k]+'</a>'}).join('');
-  if(/[?&]tr=/.test(location.search))document.body.appendChild(sw);
-  if(location.hash==='#transmets')addEventListener('load',function(){setTimeout(function(){sec.scrollIntoView({behavior:'auto'})},900)});
-})();
-/* Image du héros (test) : ?img=a|b|c — paysages Unsplash recadrés sur les montagnes ; ?cadre=N règle la position verticale */
-(function(){
-  var S=location.search,q=(S.match(/[?&]cadre=(\d+)/)||[])[1],k=(S.match(/[?&]img=([0a-z])/)||[])[1];
-  if(q!=null)document.documentElement.style.setProperty('--hy',q+'%');
-  if(k==null)return;
-  var L={'0':'Actuelle',i:'Forêt',j:'Forêt dorée',n:'Sous-bois lumineux',l:'Collines dans la brume',m:'Lever sur les collines',k:'Plantations',p:'Collines au couchant',q:'Aube rose'};
-  var v=(S.match(/[?&]voile=(doux)/)||[])[1];if(v)document.documentElement.setAttribute('data-voile','doux');
-  var sw=document.createElement('nav');sw.className='ve-sw';sw.style.bottom='auto';sw.style.top='72px';sw.setAttribute('aria-label','Image du héros (test)');
-  sw.innerHTML='<span>Image</span>'+['0','i','j','n','l','m','k','p','q'].map(function(x){return '<a href="?img='+x+(v?'&voile=doux':'')+'"'+(x===k?' aria-current="true"':'')+'>'+L[x]+'</a>'}).join('')+'<a href="?img='+k+(v?'':'&voile=doux')+'" style="margin-left:8px;background:#0d161f;color:#fff">'+(v?'Voile normal':'Voile doux')+'</a>';
-  document.body.appendChild(sw);
 })();

@@ -64,3 +64,10 @@ Piste « Révélation » (réf. Casa Momo) : la page se soulève et découvre le
 - Plus de gros textes à opacité réduite pour l'emphase sont les bienvenus (ex. « il se ressent »).
 - Pour valider un test : une version en ligne navigable (scroll, survol), pas des captures ni un zip seul.
 - Il veut voir plusieurs pistes avant de choisir, et pas de personnalisation des couleurs par le visiteur.
+
+## Mise à jour du 11 déc. 2026 (validée, mise en ligne)
+- Navigation : piste « Coin · Carte » — gélule en haut à droite qui s'agrandit en carte (ouverture .72 s / fermeture .5 s, courbes douces, liens en cascade, libellé Menu/Fermer qui roule). Pas de « Paris disponible… ». LinkedIn, Dribbble, Malt sans flèche.
+- Gélule musique : titre + « n/4 » à gauche, puis précédent · lecture/pause · suivant · volume. 4 morceaux génératifs (titres provisoires : Matin, Atelier, Pluie fine, Nuit). Lien Spotify à fournir.
+- Footer : « Haut de page » réparé ; retirés « © 2026 — Paris » et l'étoile ; sous Contact : « Paris et Île-de-France, à l'écoute de vos projets ».
+- « Je transmets ce que je pratique » : mix Liora + bento sur fond pêche clair #FFF2EE (pas de violet, hors charte), étiquette orange « Enseignement », titre qui s'allume, cartes 35+ (écran Liora), 1000+ (orange), 2 h.
+- Héros : image « Collines dans la brume » (Unsplash, licence Unsplash), 3200 px + 1600 px mobile en WebP (`assets/hero/paysage-l-*.webp`), sans flou. Voile doux : sombre seulement derrière le texte, haut de l'image lumineux. Écartés : image d'origine recadrée (trop basse définition), paysages trop sombres (« morbide »).

@@ -1,13 +1,12 @@
-/* Nav évolutive + gélule musique (branche de test).
-   ?nav=a|b|c choisit la piste (mémorisée pour la session). */
+/* Nav évolutive « Coin · Carte » + gélule musique (validée le 11 déc. 2026). */
 (function(){
   var html=document.documentElement,top=document.getElementById('topbar');if(!top)return;
   var P={a:'Îlot central',b:'Coin',c:'Barre'};
-  var q=(location.search.match(/[?&]nav=([abc])/)||[])[1];
+  var q='b';
 
   var piste=P[q]?q:'b';
   var V={1:'Carte',2:'Éclosion',3:'Éventail',4:'Typo-image',5:'Goutte'};
-  var qv=(location.search.match(/[?&]v=([1-5])/)||[])[1];
+  var qv='1';
 
   var bv=V[qv]?qv:'1';
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -150,8 +149,4 @@
   w.addEventListener('focusout',function(e){if(e.relatedTarget&&!w.contains(e.relatedTarget))open(false)});
   var y0=scrollY;addEventListener('scroll',function(){if(html.classList.contains('nve-open')&&Math.abs(scrollY-y0)>80)open(false);if(!html.classList.contains('nve-open'))y0=scrollY},{passive:true});
 
-  /* ---- sélecteur de piste (test) ---- */
-  if(!/[?&]nav=/.test(location.search)){}else{var sw=el('nav','ve-sw');sw.setAttribute('aria-label','Variantes de navigation (test)');sw.appendChild(el('span',null,'Coin'));
-  Object.keys(V).forEach(function(k){var a=el('a',null,k+' · '+V[k]);a.href='?nav=b&v='+k;if(piste==='b'&&k===bv)a.setAttribute('aria-current','true');sw.appendChild(a)});
-  document.body.appendChild(sw)}
 })();
