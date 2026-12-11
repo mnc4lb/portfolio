@@ -37,7 +37,7 @@
     cs.forEach(function(e){io.observe(e)})}
 
   /* mots qui s'allument au défilement + piste 4 épinglée */
-  var lit=sec.querySelector('.tr-lit'),ws=lit?[].slice.call(lit.children):[],big=sec.querySelector('.tr4');
+  var lit=sec.querySelector('.tr-lit'),ws=[];if(lit)[].forEach.call(lit.children,function(w){w.classList.add('on')}),big=sec.querySelector('.tr4');
   function onScroll(){
     var r=sec.getBoundingClientRect(),vh=innerHeight;
     if(ws.length){var p=Math.max(0,Math.min(1,(vh*.85-r.top)/(vh*.6)));ws.forEach(function(w,i){w.classList.toggle('on',p*ws.length>i+.2||rm)})}

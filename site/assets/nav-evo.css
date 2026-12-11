@@ -366,3 +366,11 @@ html[data-mi="4"] .nve-b::after{right:auto;left:1.5px;top:1.5px;width:4px;height
 .gel-n{width:3.2ch;margin-left:12px;font:500 13px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;text-align:right;opacity:.6}
 @media (max-width:760px){.gel-sl,.gel-n{display:none}}
 @media (prefers-reduced-motion:reduce){.gel-tk{transition:none}}
+
+/* bouton Menu : marges gauche/droite égales (le mot caché ne réserve plus sa place), texte et icône bien blancs sur le héros */
+.nve-t{position:relative;justify-items:start}
+html:not(.nve-open) .nve-t>span+span,html.nve-open .nve-t>span:first-child{position:absolute;left:0;top:0}
+html[data-ms="2"].ve-hero:not(.nve-open)[data-evo=b] .nve-btn::before{background:rgba(13,22,31,.26);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2)}
+html[data-ms="2"].ve-hero:not(.nve-open)[data-evo=b] .nve-btn:hover::before{background:rgba(13,22,31,.36)}
+html[data-ms].ve-hero:not(.nve-open)[data-evo=b] .nve-btn{color:#fff;text-shadow:none}
+html[data-evo=b] .nve-in>.gel{margin-top:32px}

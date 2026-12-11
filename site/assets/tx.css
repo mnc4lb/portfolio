@@ -1,4 +1,4 @@
 /* Transitions entre sections « Voile » : haut bombé → coins identiques au bas de la carte (forme finale identique en haut et en bas) */
-html.tx-on .tr2.tx-dome{--d:1;--rh:calc(var(--r,28px) + var(--d)*(50% - var(--r,28px)));--rv:calc(var(--r,28px) + var(--d)*clamp(80px,12vw,200px));border-top-left-radius:var(--rh) var(--rv);border-top-right-radius:var(--rh) var(--rv)}
+html.tx-on .tr2.tx-dome{--d:1;--rh:calc(var(--r,28px) + var(--d)*(50% - var(--r,28px)));--rv:calc(var(--r,28px) + var(--d)*clamp(140px,22vw,360px));border-top-left-radius:var(--rh) var(--rv);border-top-right-radius:var(--rh) var(--rv)}
 html.tx-on .tx-w{color:rgba(13,22,31,.2);transition:color .35s}
 html.tx-on .tx-w.on{color:inherit}

@@ -103,3 +103,4 @@ html.k-hero body .top{background:transparent!important;-webkit-backdrop-filter:n
 html[data-da=clair] body .top>.w{max-width:1600px!important;padding:clamp(14px,1.6vw,24px) clamp(20px,4vw,56px)!important;margin:0 auto!important;width:auto!important}
 /* voile doux : sombre seulement derrière le texte, l'image reste lumineuse en haut */
 .k-fr::after{background:linear-gradient(to top,rgba(13,22,31,.62) 0%,rgba(13,22,31,.38) 40%,rgba(13,22,31,.06) 80%),linear-gradient(to right,rgba(13,22,31,.22),rgba(13,22,31,0) 60%)}
+.k a.k-t2{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
