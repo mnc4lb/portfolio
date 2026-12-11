@@ -57,8 +57,9 @@
   var S=location.search,q=(S.match(/[?&]cadre=(\d+)/)||[])[1],k=(S.match(/[?&]img=([0a-z])/)||[])[1];
   if(q!=null)document.documentElement.style.setProperty('--hy',q+'%');
   if(k==null)return;
-  var L={'0':'Actuelle',z:'Actuelle recadrée',a:'Skye doré',b:'Quiraing',d:'Canyon',e:'Vallée',f:'Cimes bleues',g:'Fjord',h:'Pics',i:'Forêt'};
+  var L={'0':'Actuelle',i:'Forêt',j:'Forêt dorée',n:'Sous-bois lumineux',l:'Collines dans la brume',m:'Lever sur les collines',k:'Plantations',p:'Collines au couchant',q:'Aube rose'};
+  var v=(S.match(/[?&]voile=(doux)/)||[])[1];if(v)document.documentElement.setAttribute('data-voile','doux');
   var sw=document.createElement('nav');sw.className='ve-sw';sw.style.bottom='auto';sw.style.top='72px';sw.setAttribute('aria-label','Image du héros (test)');
-  sw.innerHTML='<span>Image</span>'+['0','z','a','b','d','e','f','g','h','i'].map(function(x){return '<a href="?img='+x+'"'+(x===k?' aria-current="true"':'')+'>'+L[x]+'</a>'}).join('');
+  sw.innerHTML='<span>Image</span>'+['0','i','j','n','l','m','k','p','q'].map(function(x){return '<a href="?img='+x+(v?'&voile=doux':'')+'"'+(x===k?' aria-current="true"':'')+'>'+L[x]+'</a>'}).join('')+'<a href="?img='+k+(v?'':'&voile=doux')+'" style="margin-left:8px;background:#0d161f;color:#fff">'+(v?'Voile normal':'Voile doux')+'</a>';
   document.body.appendChild(sw);
 })();
