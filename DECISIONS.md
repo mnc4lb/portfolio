@@ -73,3 +73,12 @@ Piste « Révélation » (réf. Casa Momo) : la page se soulève et découvre le
 - Héros : image « Collines dans la brume » (Unsplash, licence Unsplash), 3200 px + 1600 px mobile en WebP (`assets/hero/paysage-l-*.webp`), sans flou. Voile doux : sombre seulement derrière le texte, haut de l'image lumineux. Écartés : image d'origine recadrée (trop basse définition), paysages trop sombres (« morbide »).
 - « Je transmets » (révisé) : mise en page « Liora » sur fond mauve #2A2A53 (choix de Maxime malgré la charte), étiquette « Enseignement » et carte 1000+ orange avec texte blanc, cases à largeur variable selon le contenu, photo d'élèves « Groupe » (Unsplash, Vitaly Gariev) inclinée en bas à droite.
 - Hiérarchie des CTA : un seul CTA principal (« Parlez-moi de votre projet », gélule pleine + rond-flèche) ; le bouton Menu est le CTA secondaire, style « verre » (blanc translucide flouté sur l'image du héros, gris très léger sur fond clair), icône grille de 4 points qui devient une croix. Icône son retirée du bouton. Pas de « Voir les projets ».
+
+## 11 déc. 2026 (suite) — transitions, section design, menu
+- Transition entre sections « Voile » : la carte « Je transmets » arrive bombée et s'aplatit sur un écran de défilement jusqu'à ses coins de 40 px (`assets/tx.js`, `tx.css`).
+- Mots qui s'éclairent au défilement : seulement « Du marketing digital au product design » et « Du design produit au design industriel ».
+- Section design industriel en « Diptyque » (`assets/dp.css`) : texte + verre + affichage en station décalés. Description : « J'imagine aussi des produits physiques, pensés d'abord pour leur expérience d'utilisation : le geste, la prise en main, le quotidien. »
+- Liens texte de l'accueil bien soulignés.
+- Bouton Menu : marges égales 18/18, verre plus sombre sur le héros, texte et icône blancs.
+- Menu ouvert : pages + image + gélule son uniquement (réseaux et bouton muet retirés). Volume en stries (21 traits, valeur à droite, étirement aux bords).
+- Images du menu (`assets/menu/`) : Services = carnet de croquis, Témoignages = mains autour de tasses, À propos = photo de Maxime, Contact = tasse de café (Unsplash, licence libre). Projets inchangé.

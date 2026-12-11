@@ -20,7 +20,7 @@
   var SPOTIFY=''; /* lien de la playlist publique de Maxime, à renseigner */
   var here=location.pathname.replace(/\/$/,'').replace(/\.html$/,'')||'/';
   var L=[['/projects','Projets'],['/services','Services'],['/testimonials','Témoignages'],['/about','À propos'],['/contact','Contact']];
-  var PV={'/projects':'/assets/projets/sncf-connect/card.webp','/services':'/assets/projets/naturalia/card.webp','/testimonials':'/assets/projets/liora/card.webp','/about':'/assets/hero-bg.jpg','/contact':'/assets/og-image.jpg'};
+  var PV={'/projects':'/assets/projets/sncf-connect/card.webp','/services':'/assets/menu/services.webp','/testimonials':'/assets/menu/temoignages.webp','/about':'/assets/menu/about.webp','/contact':'/assets/menu/contact.webp'};
   function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
   function roll(t){var w=function(c){return '<span class="'+c+'">'+t.split('').map(function(ch,j){return '<i style="--j:'+j+'">'+(ch===' '?'&nbsp;':ch)+'</i>'}).join('')+'</span>'};
     return '<span class="nve-r" aria-hidden="true">'+w('r1')+w('r2')+'</span>'}
