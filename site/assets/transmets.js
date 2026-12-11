@@ -4,7 +4,7 @@
   var h=document.querySelector('.k-trh');if(!h)return;
   var sec=h.closest('section');sec.id='transmets';
   var P={0:'Actuelle',5:'Mix pêche clair',6:'Mix pêche',7:'Mix sable',1:'Encre',2:'Liora',3:'Bento',4:'Chiffre géant'};
-  var S=location.search,th=(S.match(/[?&]tr=([meocp])/)||[])[1]||'m',ph=(S.match(/[?&]ph=([123])/)||[])[1]||'3';
+  var S=location.search,th=(S.match(/[?&]tr=([meocp])/)||[])[1]||'m',ph=(S.match(/[?&]ph=([123])/)||[])[1]||'2';
   var t='2';
   var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var N=[{n:35,s:'+',l:'masterclasses UX chez Liora'},{n:1000,s:'+',l:'apprenants formés chez Liora'},{n:2,s:' h',l:'par session, UX/UI et Figma'}];
@@ -55,4 +55,16 @@
   document.body.appendChild(sw);
   if(location.hash==='#transmets')addEventListener('load',function(){setTimeout(function(){sec.scrollIntoView({behavior:'auto'})},900)});
 
+})();
+
+/* Test : hiérarchie des CTA du héros (?cta=1|2|3) */
+(function(){
+  var c=(location.search.match(/[?&]cta=([0-3])/)||[])[1]||'0',H=document.documentElement;if(c!=='0')H.setAttribute('data-cta',c);
+  var sk=document.getElementById('k-sk');
+  function f(){var b=sk?sk.getBoundingClientRect().bottom:0;H.classList.toggle('ve-hero',b>80)}
+  addEventListener('scroll',f,{passive:true});f();
+  var L={'0':'Actuel','1':'Lien souligné','2':'Contour','3':'Verre'};
+  var sw=document.createElement('nav');sw.className='ve-sw';sw.style.bottom='auto';sw.style.top='72px';sw.setAttribute('aria-label','CTA du héros (test)');
+  sw.innerHTML='<span>CTA</span>'+Object.keys(L).map(function(k){return '<a href="?cta='+k+'"'+(k===c?' aria-current="true"':'')+'>'+L[k]+'</a>'}).join('');
+  document.body.appendChild(sw);
 })();

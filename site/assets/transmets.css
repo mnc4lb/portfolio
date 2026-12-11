@@ -115,7 +115,8 @@
 .tr2-g{max-width:56%}
 .tr2 .tr2-ph{width:40%;right:-3%;bottom:-10%}
 @media (max-width:900px){.tr2-g{max-width:none}.tr2 .tr2-ph{width:92%;right:auto;bottom:auto;margin:64px 0 -60px 8%}}
-/* M · mauve Liora (choisi) : textes en encre sur l'orange pour la lisibilité (contraste ~6,5:1 au lieu de 2,9:1) */
-.tr2.th-m .tr2-k{color:var(--tr-ink)}
-.tr2.th-m .tr2-g>div:nth-child(2),.tr2.th-m .tr2-g>div:nth-child(2) p{color:var(--tr-ink)}
-.tr2.th-m .tr2-g>div:nth-child(2) p{opacity:.8}
+/* cases ajustées à leur contenu (largeur variable, rien ne touche le bord) */
+.tr2-g{display:flex;flex-wrap:wrap;gap:12px;max-width:none}
+.tr2-g>div{flex:none;padding:28px 32px 26px}
+.tr2-g p{max-width:15ch}
+@media (max-width:900px){.tr2-g{max-width:none}.tr2-g>div{flex:1 1 auto}}
