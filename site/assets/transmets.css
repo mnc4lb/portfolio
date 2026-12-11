@@ -82,3 +82,36 @@
 .tr5-b p{color:rgba(13,22,31,.78)}
 @media (max-width:860px){.tr5-g{grid-template-columns:1fr}.tr5-a{grid-row:auto}.tr5{border-radius:28px}}
 
+/* ===== Variantes de la piste Liora (test) : fond + photo d'élèves ===== */
+.tr2 .tr2-ph{border-radius:24px}
+.tr2-ph img{aspect-ratio:16/10;object-fit:cover}
+/* E · encre (sombre de la charte) */
+.tr2.th-e{background:var(--tr-ink)}
+.tr2.th-e .tr2-g>div:nth-child(2) p,.tr2.th-e .tr2-g>div:nth-child(2){color:var(--tr-ink)}
+.tr2.th-e .tr2-k{color:var(--tr-ink)}
+/* O · orange plein */
+.tr2.th-o{background:var(--tr-or);color:var(--tr-ink)}
+.tr2.th-o .tr2-k{background:var(--tr-ink);color:#fff}
+.tr2.th-o .tr2-g>div{background:rgba(255,255,255,.22)}
+.tr2.th-o .tr2-g>div:nth-child(2){background:var(--tr-ink);color:#fff}
+.tr2.th-o .tr2-g p{color:rgba(13,22,31,.78)}
+.tr2.th-o .tr2-g>div:nth-child(2) p{color:rgba(255,255,255,.78)}
+.tr2.th-o .tr2-ph{box-shadow:0 30px 80px rgba(120,30,10,.3)}
+/* C · corail doux (orange moins contrasté) */
+.tr2.th-c{background:#FFB8A3;color:var(--tr-ink)}
+.tr2.th-c .tr2-k{background:var(--tr-ink);color:#fff}
+.tr2.th-c .tr2-g>div{background:rgba(255,255,255,.4)}
+.tr2.th-c .tr2-g>div:nth-child(2){background:#fff}
+.tr2.th-c .tr2-g p{color:rgba(13,22,31,.72)}
+.tr2.th-c .tr2-ph{box-shadow:0 30px 80px rgba(120,30,10,.22)}
+/* P · pêche clair */
+.tr2.th-p{background:#FFE6DE;color:var(--tr-ink)}
+.tr2.th-p .tr2-k{color:var(--tr-ink)}
+.tr2.th-p .tr2-g>div{background:#fff}
+.tr2.th-p .tr2-g>div:nth-child(2){background:var(--tr-or)}
+.tr2.th-p .tr2-g p,.tr2.th-p .tr2-g>div:nth-child(2) p{color:rgba(13,22,31,.72)}
+.tr2.th-p .tr2-ph{box-shadow:0 30px 80px rgba(120,30,10,.16)}
+.tr-sw{flex-wrap:wrap}
+.tr2-g{max-width:56%}
+.tr2 .tr2-ph{width:40%;right:-3%;bottom:-10%}
+@media (max-width:900px){.tr2-g{max-width:none}.tr2 .tr2-ph{width:92%;right:auto;bottom:auto;margin:64px 0 -60px 8%}}
