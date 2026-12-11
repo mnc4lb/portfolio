@@ -54,13 +54,11 @@
 })();
 /* Image du héros (test) : ?img=a|b|c — paysages Unsplash recadrés sur les montagnes ; ?cadre=N règle la position verticale */
 (function(){
-  var S=location.search,q=(S.match(/[?&]cadre=(\d+)/)||[])[1],k=(S.match(/[?&]img=([0abc])/)||[])[1];
+  var S=location.search,q=(S.match(/[?&]cadre=(\d+)/)||[])[1],k=(S.match(/[?&]img=([0a-z])/)||[])[1];
   if(q!=null)document.documentElement.style.setProperty('--hy',q+'%');
-  var im=document.querySelector('.k-fr img');
-  if(im&&k&&k!=='0'){im.removeAttribute('src');im.srcset='/assets/hero/paysage-'+k+'-1280.webp 1280w, /assets/hero/paysage-'+k+'-2560.webp 2560w';im.sizes='100vw';im.src='/assets/hero/paysage-'+k+'-2560.webp';if(q==null)document.documentElement.style.setProperty('--hy','50%')}
   if(k==null)return;
-  var L={'0':'Actuelle',a:'A · Skye doré',b:'B · Quiraing',c:'C · Brume bleue'};
+  var L={'0':'Actuelle',z:'Actuelle recadrée',a:'Skye doré',b:'Quiraing',d:'Canyon',e:'Vallée',f:'Cimes bleues',g:'Fjord',h:'Pics',i:'Forêt'};
   var sw=document.createElement('nav');sw.className='ve-sw';sw.style.bottom='auto';sw.style.top='72px';sw.setAttribute('aria-label','Image du héros (test)');
-  sw.innerHTML='<span>Image</span>'+['0','a','b','c'].map(function(x){return '<a href="?img='+x+'"'+(x===k?' aria-current="true"':'')+'>'+L[x]+'</a>'}).join('');
+  sw.innerHTML='<span>Image</span>'+['0','z','a','b','d','e','f','g','h','i'].map(function(x){return '<a href="?img='+x+'"'+(x===k?' aria-current="true"':'')+'>'+L[x]+'</a>'}).join('');
   document.body.appendChild(sw);
 })();
