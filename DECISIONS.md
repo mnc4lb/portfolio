@@ -1,5 +1,33 @@
 # Décisions validées par Maxime (nov.–déc. 2026)
 
+## DA claire sur tout le site (10–11 déc. 2026) — REMPLACE la DA sombre et le bleu glace
+- Fond clair partout (#FAFAFA, ni crème ni blanc pur) sur accueil, services, témoignages, à propos, contact, projets, design produit, 404. `<html data-da="clair">` + `assets/clair.css` (chargé sur toutes les pages).
+- Pages projet : on garde les couleurs propres à chaque marque/projet (inchangées).
+- Bleu glace #BCDEFC SUPPRIMÉ comme accent (« pas beau ») : CTA encre #0d161f texte blanc, ou blancs sur image. Soulignement de la page en cours = currentColor.
+- Gris : texte secondaire plus transparent (encre à faible opacité), pas un gris opaque.
+- Pas de petits traits fins (filets) partout, SAUF la liste de projets typo de l'accueil.
+- Footer : reste sombre, « Maxime Chassard » défile plus vite (18 s). Bloc « On commence quand ? » clair et centré, sans illustration.
+- Lettres qui roulent au survol du menu et des liens du footer.
+
+## Accueil « Galerie » (11 déc. 2026, en prod)
+- Code : `site/index.html` + `assets/accueil.css` / `accueil.js` (classes `k-`). Maquettes : `site/pistes-home/` (non en prod).
+- Héros : « rétrécie au scroll » + « ouverture » au chargement, sur le paysage `/assets/hero-bg.jpg`. H1 « Maxime Chassard, product designer et enseignant ». Un SEUL CTA, blanc : « Parlez-moi de votre projet » → /contact. CTA secondaire « Voir les projets » retiré (inutile).
+- Puis : 4 projets en version typo (SNCF Connect, Ça joue, Liora, Naturalia), logos centrés (espaces égaux dessus/dessous), parcours, « Je transmets ce que je pratique » avec chiffres animés, design produit, citation en carte d'avis, CTA de fin centré. Écarté : mur d'images au hasard après les projets.
+- Flèches : seulement sur les boutons principaux (gélule + rond flèche). Liens texte = soulignés, sans flèche fine.
+- Espacement vertical généreux entre sections.
+
+## Navigation (11 déc. 2026, en prod)
+- Transparente, sans fond, posée sur le héros (position fixe sur l'accueil, ne décale plus le héros), apparaît avec l'intro. Logo ferré à gauche, aligné sur le H1 ; marge en haut ~33 px desktop.
+- Bouton « Me contacter » RETIRÉ du header (toutes pages).
+- Se cache en descendant, revient en remontant (léger flou clair hors héros).
+- À VENIR (demande du 11 déc.) : nav « évolutive » qui s'ouvre en plus grand (pas plein écran) pour dévoiler les pages + une GÉLULE MUSIQUE moderne, accessible uniquement menu ouvert : titre du morceau, précédent/suivant, lecture/pause, volume. Source : une playlist Spotify publique qu'il fournira. Inspiration : son dossier « Brand book / Inspiration navigation » (sur son Mac). Contrainte : lecteur Spotify embarqué = extraits de 30 s si le visiteur n'est pas connecté à Spotify ; héberger les fichiers audio = interdit (droits). Alternative : musiques libres de droits / musique générative actuelle présentée en playlist.
+
+## Logo (11 déc. 2026, en prod)
+- Version organique « A3 Doux courbé » : 9 traits épais, bords qui ondulent, légère courbure = une roue, un cycle. Remplace l'ancien partout (nav, footer, étoile d'intro, favicon blanc sur encre, icône iOS). Source : `outils/logo/`. Le logo Casar Studio (page Services) n'est PAS concerné.
+
+## Plus tard
+- Refonte de la page Services inspirée de 10 sections services (Graphic Hunters, Grail, Vooban, OH Architecture, DHK Architects, United Carriers, Kaleida, Paris by Emily, Estrela Studio, Griflan).
+
 ## Contenu et structure
 - Home en 7 blocs. Hero : « Maxime Chassard. Book. » + accroche « Je conçois des interfaces claires pour les startups et les marques, et j'enseigne l'UX/UI », « Product Designer & Enseignant ». Pas de bouton « Voir mes projets », accroche calée à droite en bas.
 - Bloc Enseignement : « Je transmets ce que je pratique » — 35+ masterclasses, 1000+ apprenants chez Liora, 2 h par session. Pas de 3e carte citation.
@@ -14,7 +42,7 @@
 - Contact : uniquement le formulaire par étapes (une question par étape, réponse présélectionnée), coordonnées dessous, lien Malt https://www.malt.fr/profile/maximechassard, « Paris, disponible pour de nouveaux projets ».
 - Verre à insert : section « Pour passer du concept au produit. » validée ; le reste de la page jugé trop chargé, à revoir section par section ; plus de jargon rainure/cercle/croix.
 
-## Navigation (10 déc. 2026)
+## Navigation (10 déc. 2026) — partiellement remplacée (voir « Navigation (11 déc. 2026) »)
 Piste « Index » retenue, SANS numéros : liens texte à droite, lettres qui roulent au survol, filet bleu glace sous la page en cours. Mobile : bouton « Menu » + panneau plein écran (grands liens, réseaux, « Paris, disponible… »). Écartées : capsule « Îlot », rideau plein écran sur desktop. Code : `assets/nav.css` / `nav.js`.
 
 ## Footer (10 déc. 2026, remplace la version ci-dessous)
