@@ -4,7 +4,7 @@
   var h=document.querySelector('.k-trh');if(!h)return;
   var sec=h.closest('section');sec.id='transmets';
   var P={0:'Actuelle',5:'Mix pêche clair',6:'Mix pêche',7:'Mix sable',1:'Encre',2:'Liora',3:'Bento',4:'Chiffre géant'};
-  var t=(location.search.match(/[?&]tr=([0-7])/)||[])[1]||'0';
+  var t=(location.search.match(/[?&]tr=([0-7])/)||[])[1]||'5';
   var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var N=[{n:35,s:'+',l:'masterclasses UX chez Liora'},{n:1000,s:'+',l:'apprenants formés chez Liora'},{n:2,s:' h',l:'par session, UX/UI et Figma'}];
   var T='Je transmets ce que je pratique';
@@ -49,17 +49,18 @@
   /* sélecteur (test) */
   var sw=document.createElement('nav');sw.className='ve-sw tr-sw';sw.setAttribute('aria-label','Pistes « Je transmets » (test)');
   sw.innerHTML='<span>Transmettre</span>'+['0','5','6','7','1','2','3','4'].map(function(k){return '<a href="?tr='+k+'#transmets"'+(k===t?' aria-current="true"':'')+'>'+(k==='0'?'':k+' · ')+P[k]+'</a>'}).join('');
-  document.body.appendChild(sw);
+  if(/[?&]tr=/.test(location.search))document.body.appendChild(sw);
   if(location.hash==='#transmets')addEventListener('load',function(){setTimeout(function(){sec.scrollIntoView({behavior:'auto'})},900)});
 })();
-/* Flou du héros : réglage à doser (test). ?flou=N (px) ; défaut 8 px */
+/* Image du héros (test) : ?img=a|b|c — paysages Unsplash recadrés sur les montagnes ; ?cadre=N règle la position verticale */
 (function(){
-  var fr=document.querySelector('.k-fr');if(!fr)return;
-  var q=(location.search.match(/[?&]flou=(\d+)/)||[])[1],v=q!=null?+q:8,r=document.documentElement;
-  function set(x){v=Math.max(0,Math.min(30,x));r.style.setProperty('--hb',v+'px');r.style.setProperty('--hbz',(v*.006).toFixed(3));if(o)o.textContent=v+' px';if(i)i.value=v}
-  var p=document.createElement('div');p.className='hb-p';p.innerHTML='<span>Flou du héros</span><input type="range" min="0" max="30" step="1" aria-label="Flou du héros"><output></output>'+
-    [0,4,8,14,20].map(function(n){return '<button type="button" data-v="'+n+'">'+n+'</button>'}).join('');
-  var i=p.querySelector('input'),o=p.querySelector('output');document.body.appendChild(p);
-  i.addEventListener('input',function(){set(+i.value)});p.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(+b.dataset.v)});
-  set(v);
+  var S=location.search,q=(S.match(/[?&]cadre=(\d+)/)||[])[1],k=(S.match(/[?&]img=([0abc])/)||[])[1];
+  if(q!=null)document.documentElement.style.setProperty('--hy',q+'%');
+  var im=document.querySelector('.k-fr img');
+  if(im&&k&&k!=='0'){im.removeAttribute('src');im.srcset='/assets/hero/paysage-'+k+'-1280.webp 1280w, /assets/hero/paysage-'+k+'-2560.webp 2560w';im.sizes='100vw';im.src='/assets/hero/paysage-'+k+'-2560.webp';if(q==null)document.documentElement.style.setProperty('--hy','50%')}
+  if(k==null)return;
+  var L={'0':'Actuelle',a:'A · Skye doré',b:'B · Quiraing',c:'C · Brume bleue'};
+  var sw=document.createElement('nav');sw.className='ve-sw';sw.style.bottom='auto';sw.style.top='72px';sw.setAttribute('aria-label','Image du héros (test)');
+  sw.innerHTML='<span>Image</span>'+['0','a','b','c'].map(function(x){return '<a href="?img='+x+'"'+(x===k?' aria-current="true"':'')+'>'+L[x]+'</a>'}).join('');
+  document.body.appendChild(sw);
 })();
