@@ -56,15 +56,3 @@
   if(location.hash==='#transmets')addEventListener('load',function(){setTimeout(function(){sec.scrollIntoView({behavior:'auto'})},900)});
 
 })();
-
-/* Test : hiérarchie des CTA du héros (?cta=1|2|3) */
-(function(){
-  var c=(location.search.match(/[?&]cta=([0-3])/)||[])[1]||'0',H=document.documentElement;if(c!=='0')H.setAttribute('data-cta',c);
-  var sk=document.getElementById('k-sk');
-  function f(){var b=sk?sk.getBoundingClientRect().bottom:0;H.classList.toggle('ve-hero',b>80)}
-  addEventListener('scroll',f,{passive:true});f();
-  var L={'0':'Actuel','1':'Lien souligné','2':'Contour','3':'Verre'};
-  var sw=document.createElement('nav');sw.className='ve-sw';sw.style.bottom='auto';sw.style.top='72px';sw.setAttribute('aria-label','CTA du héros (test)');
-  sw.innerHTML='<span>CTA</span>'+Object.keys(L).map(function(k){return '<a href="?cta='+k+'"'+(k===c?' aria-current="true"':'')+'>'+L[k]+'</a>'}).join('');
-  document.body.appendChild(sw);
-})();

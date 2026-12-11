@@ -20,11 +20,7 @@ html.nve-open .nve{clip-path:inset(0 0 0 0 round 28px);pointer-events:auto}
 .nve-b::before{top:1px}.nve-b::after{top:7.5px}
 html.nve-open .nve-b::before{top:4.25px;transform:rotate(45deg)}
 html.nve-open .nve-b::after{top:4.25px;transform:rotate(-45deg)}
-/* petit signe « musique en cours » à côté de Menu (fixe, pas d'animation en boucle) */
-.nve-on{display:none;gap:2px;align-items:flex-end;height:10px}
-.nve-on i{width:2px;border-radius:1px;background:currentColor;opacity:.8}
-.nve-on i:nth-child(1){height:5px}.nve-on i:nth-child(2){height:10px}.nve-on i:nth-child(3){height:7px}
-html.ve-play .nve-on{display:inline-flex}
+
 
 .nve-in{padding:calc(var(--ve-ph) + 28px) 20px 20px;visibility:hidden;transition:visibility 0s .52s}
 html.nve-open .nve-in{visibility:visible;transition:none}
@@ -313,3 +309,46 @@ html[data-bv="4"] .gel{padding-left:0}
 @media (max-width:760px){.gel{padding-left:18px}}
 @media (prefers-reduced-motion:reduce){.nve-l a,.nve-pv,.nve-t>span{transition:opacity .15s!important;transform:none!important}
   .nve-t>span+span{opacity:0}html.nve-open .nve-t>span:first-child{opacity:0}html.nve-open .nve-t>span+span{opacity:1}}
+
+/* ===== Test : bouton Menu en CTA secondaire (html[data-ms]) + icônes (html[data-mi]) ===== */
+html[data-ms]:not(.nve-open)[data-evo=b] .nve{background:transparent}
+html[data-ms]:not(.nve-open) .nve-w{filter:none}
+html[data-ms][data-evo=b] .nve-btn::before{transition:opacity .3s,background-color .3s,box-shadow .3s}
+html[data-ms]:not(.nve-open)[data-evo=b] .nve-btn{color:var(--ve-ink)}
+html[data-ms].ve-hero:not(.nve-open)[data-evo=b] .nve-btn{color:#fff}
+/* 1 · contour */
+html[data-ms="1"]:not(.nve-open)[data-evo=b] .nve-btn::before{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(13,22,31,.24)}
+html[data-ms="1"]:not(.nve-open)[data-evo=b] .nve-btn:hover::before{box-shadow:inset 0 0 0 1.5px var(--ve-ink)}
+html[data-ms="1"].ve-hero:not(.nve-open)[data-evo=b] .nve-btn::before{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+html[data-ms="1"].ve-hero:not(.nve-open)[data-evo=b] .nve-btn:hover::before{box-shadow:inset 0 0 0 1.5px #fff}
+/* 2 · verre (teinte légère sur fond clair) */
+html[data-ms="2"]:not(.nve-open)[data-evo=b] .nve-btn::before{background:rgba(13,22,31,.07);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html[data-ms="2"]:not(.nve-open)[data-evo=b] .nve-btn:hover::before{background:rgba(13,22,31,.12)}
+html[data-ms="2"].ve-hero:not(.nve-open)[data-evo=b] .nve-btn::before{background:rgba(255,255,255,.16)}
+html[data-ms="2"].ve-hero:not(.nve-open)[data-evo=b] .nve-btn:hover::before{background:rgba(255,255,255,.26)}
+/* 3 · texte seul */
+html[data-ms="3"]:not(.nve-open)[data-evo=b] .nve-btn::before{background:transparent}
+html[data-ms="3"]:not(.nve-open)[data-evo=b] .nve-btn:hover .nve-t{text-decoration:underline;text-underline-offset:5px}
+
+/* icônes */
+html[data-mi] .nve-b{width:14px;height:14px;transition:transform .45s var(--ve-out)}
+html[data-mi] .nve-b::before,html[data-mi] .nve-b::after{transition:transform .4s var(--ve-out),width .4s var(--ve-out),height .4s var(--ve-out),left .4s var(--ve-out),top .4s var(--ve-out),border-radius .4s,box-shadow .3s,opacity .3s}
+/* état ouvert commun : une croix */
+html.nve-open[data-mi] .nve-b::before,html.nve-open[data-mi] .nve-b::after{left:0;right:auto;top:6.25px;width:14px;height:1.5px;border-radius:2px;box-shadow:none;opacity:1}
+html.nve-open[data-mi] .nve-b::before{transform:rotate(45deg)}
+html.nve-open[data-mi] .nve-b::after{transform:rotate(-45deg)}
+/* 1 · plus (tourne en croix) */
+html[data-mi="1"] .nve-b::before{left:0;right:auto;top:6.25px;width:14px;height:1.5px}
+html[data-mi="1"] .nve-b::after{left:6.25px;right:auto;top:0;width:1.5px;height:14px;transform:none}
+html.nve-open[data-mi="1"] .nve-b::before,html.nve-open[data-mi="1"] .nve-b::after{transform:none;left:0;top:6.25px;width:14px;height:1.5px}
+html.nve-open[data-mi="1"] .nve-b::after{left:6.25px;top:0;width:1.5px;height:14px}
+html.nve-open[data-mi="1"] .nve-b{transform:rotate(135deg)}
+/* 2 · deux points */
+html[data-mi="2"] .nve-b::before,html[data-mi="2"] .nve-b::after{right:auto;top:5px;width:4.5px;height:4.5px;border-radius:50%}
+html[data-mi="2"] .nve-b::before{left:.5px}html[data-mi="2"] .nve-b::after{left:9px}
+/* 3 · rond */
+html[data-mi="3"] .nve-b::before{right:auto;left:3px;top:3px;width:8px;height:8px;border-radius:50%}
+html[data-mi="3"] .nve-b::after{right:auto;left:3px;top:3px;width:8px;height:8px;border-radius:50%;opacity:0}
+/* 4 · grille de 4 points */
+html[data-mi="4"] .nve-b::before{right:auto;left:1.5px;top:1.5px;width:4px;height:4px;border-radius:50%;box-shadow:7px 0 0 currentColor,0 7px 0 currentColor,7px 7px 0 currentColor}
+html[data-mi="4"] .nve-b::after{right:auto;left:1.5px;top:1.5px;width:4px;height:4px;border-radius:50%;opacity:0}
