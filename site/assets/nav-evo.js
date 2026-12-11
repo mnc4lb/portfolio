@@ -12,10 +12,9 @@
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mob=matchMedia('(max-width:760px)');
   html.setAttribute('data-evo',piste);
-  /* test : style du bouton Menu (secondaire) et icône — ?ms=0..3 &mi=0..4, gardés pour la session */
-  var ss=sessionStorage,qs=location.search,ms=(qs.match(/[?&]ms=([0-3])/)||[])[1],mi=(qs.match(/[?&]mi=([0-4])/)||[])[1];
-  try{if(ms)ss.setItem('ve-ms',ms);else ms=ss.getItem('ve-ms')||'0';if(mi)ss.setItem('ve-mi',mi);else mi=ss.getItem('ve-mi')||'0'}catch(e){ms=ms||'0';mi=mi||'0'}
-  if(ms!=='0')html.setAttribute('data-ms',ms);if(mi!=='0')html.setAttribute('data-mi',mi);
+  /* bouton Menu = CTA secondaire : style verre, icône grille (validé le 11 déc. 2026) */
+  html.setAttribute('data-ms','2');html.setAttribute('data-mi','4');
+
   var hk=document.getElementById('k-sk');if(hk){var hf=function(){html.classList.toggle('ve-hero',hk.getBoundingClientRect().bottom>80)};addEventListener('scroll',hf,{passive:true});hf()}
 
   var SPOTIFY=''; /* lien de la playlist publique de Maxime, à renseigner */
@@ -155,10 +154,4 @@
   var y0=scrollY;addEventListener('scroll',function(){if(html.classList.contains('nve-open')&&Math.abs(scrollY-y0)>80)open(false);if(!html.classList.contains('nve-open'))y0=scrollY},{passive:true});
 
 
-  /* sélecteur (test) */
-  if(/[?&](ms|mi)=/.test(qs)){var MS={0:'Plein (actuel)',1:'Contour',2:'Verre',3:'Texte seul'},MI={0:'Burger',1:'Plus',2:'Deux points',3:'Rond',4:'Grille'};
-    var sw=el('nav','ve-sw');sw.setAttribute('aria-label','Bouton Menu (test)');sw.style.cssText='bottom:auto;top:84px;flex-wrap:wrap;max-width:calc(100vw - 32px)';
-    sw.innerHTML='<span>Style</span>'+Object.keys(MS).map(function(k){return '<a href="?ms='+k+'&mi='+mi+'"'+(k===ms?' aria-current="true"':'')+'>'+MS[k]+'</a>'}).join('')+
-      '<span style="margin-left:10px">Icône</span>'+Object.keys(MI).map(function(k){return '<a href="?ms='+ms+'&mi='+k+'"'+(k===mi?' aria-current="true"':'')+'>'+MI[k]+'</a>'}).join('');
-    document.body.appendChild(sw)}
 })();

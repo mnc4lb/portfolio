@@ -4,7 +4,7 @@
   var h=document.querySelector('.k-trh');if(!h)return;
   var sec=h.closest('section');sec.id='transmets';
   var P={0:'Actuelle',5:'Mix pêche clair',6:'Mix pêche',7:'Mix sable',1:'Encre',2:'Liora',3:'Bento',4:'Chiffre géant'};
-  var S=location.search,th=(S.match(/[?&]tr=([meocp])/)||[])[1]||'m',ph=(S.match(/[?&]ph=([123])/)||[])[1]||'2';
+  var th='m',ph='2'; /* mauve Liora + photo Groupe (validé) */
   var t='2';
   var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var N=[{n:35,s:'+',l:'masterclasses UX chez Liora'},{n:1000,s:'+',l:'apprenants formés chez Liora'},{n:2,s:' h',l:'par session, UX/UI et Figma'}];
@@ -47,12 +47,6 @@
   }
   addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 
-  /* sélecteur (test) : fond + photo */
-  var TH={m:'Mauve',e:'Encre',o:'Orange',c:'Corail doux',p:'Pêche'},PH={1:'Atelier post-it',2:'Groupe',3:'Trio'};
-  var sw=document.createElement('nav');sw.className='ve-sw tr-sw';sw.setAttribute('aria-label','Variantes « Je transmets » (test)');
-  sw.innerHTML='<span>Fond</span>'+Object.keys(TH).map(function(k){return '<a href="?tr='+k+'&ph='+ph+'#transmets"'+(k===th?' aria-current="true"':'')+'>'+TH[k]+'</a>'}).join('')+
-    '<span style="margin-left:10px">Photo</span>'+Object.keys(PH).map(function(k){return '<a href="?tr='+th+'&ph='+k+'#transmets"'+(k===ph?' aria-current="true"':'')+'>'+PH[k]+'</a>'}).join('');
-  document.body.appendChild(sw);
   if(location.hash==='#transmets')addEventListener('load',function(){setTimeout(function(){sec.scrollIntoView({behavior:'auto'})},900)});
 
 })();
