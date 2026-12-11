@@ -1,0 +1,27 @@
+/* Test : transitions entre sections (accueil) */
+.tx-sw{left:50%;transform:translateX(-50%);white-space:nowrap}
+.tx-sw a[aria-current]{background:var(--ve-ink,#0d161f);color:#fff}
+
+/* 1 · Voile : dôme qui s'aplatit + titres gris → encre */
+html[data-tx="1"] .tr2.tx-dome{--d:1;border-top-left-radius:50% calc(28px + var(--d)*clamp(80px,12vw,200px));border-top-right-radius:50% calc(28px + var(--d)*clamp(80px,12vw,200px))}
+html[data-tx="1"] .tx-w{color:rgba(13,22,31,.2);transition:color .35s}
+html[data-tx="1"] .tx-w.on{color:inherit}
+
+/* 2 · Cartes : contenu qui arrive incliné, puis rétraction sur le footer */
+html[data-tx="2"] .k-sec .k-w{transform-origin:50% 0;will-change:transform,opacity}
+html[data-tx="2"] .k-sec>.k-w{transition:none}
+html[data-tx="2"] main.tx-cur{position:relative;z-index:1;background:var(--k-bg);--e:0;border-radius:0 0 calc(var(--e)*56px) calc(var(--e)*56px);transform:scale(calc(1 - var(--e)*.06));transform-origin:50% 100%;overflow:clip}
+html[data-tx="2"].tx-rev .sf{position:sticky!important;bottom:0;z-index:0}
+
+/* 3 · Fenêtre : l'image s'ouvre depuis une petite fenêtre */
+html[data-tx="3"] .tx-win{--o:0;clip-path:inset(calc((1 - var(--o))*16%) calc((1 - var(--o))*24%) round calc(40px - var(--o)*12px));will-change:clip-path}
+html[data-tx="3"] .k-ph.tx-win{clip-path:inset(calc((1 - var(--o))*18%) calc((1 - var(--o))*28%) round calc(32px - var(--o)*28px))}
+html[data-tx="3"] .tx-win>img,html[data-tx="3"] .tx-win .tr2-ph img{transform:scale(calc(1.3 - var(--o)*.3));transform-origin:50% 50%}
+html[data-tx="3"] .tx-w{display:inline-block;will-change:transform}
+
+/* 4 · Teinte : la page passe au mauve dans « Je transmets » */
+html[data-tx="4"] body,html[data-tx="4"] main,html[data-tx="4"] .k-sec{transition:background-color .7s cubic-bezier(.2,.7,.2,1),color .7s}
+html[data-tx="4"] .tr2{transition:border-radius .7s cubic-bezier(.2,.7,.2,1)}
+html[data-tx="4"].tx-dk body,html[data-tx="4"].tx-dk main{background:#2A2A53!important}
+html[data-tx="4"].tx-dk .k{--k-ink:#fff;--k-mut:rgba(255,255,255,.6);--k-soft:rgba(255,255,255,.08)}
+html[data-tx="4"].tx-dk .tr2{border-radius:0}
