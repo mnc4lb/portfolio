@@ -41,13 +41,18 @@
       '<button class="gel-pr" type="button" aria-label="Morceau précédent">'+IC.pr+'</button>'+
       '<button class="gel-pp" type="button" aria-label="Lecture">'+IC.pl+IC.pa+'</button>'+
       '<button class="gel-nx" type="button" aria-label="Morceau suivant">'+IC.nx+'</button>'+
-      '<div class="gel-v"><button class="gel-mu" type="button" aria-label="Couper le son">'+IC.vo+'</button><span class="gel-bars" aria-hidden="true">'+'<i></i>'.repeat(10)+'</span><input type="range" min="0" max="100" step="1" aria-label="Volume"></div>';
+      '<div class="gel-v"><button class="gel-mu" type="button" aria-label="Couper le son">'+IC.vo+'</button><span class="gel-sl"><span class="gel-tk" aria-hidden="true">'+'<i></i>'.repeat(21)+'</span><input type="range" min="0" max="100" step="1" aria-label="Volume"></span><b class="gel-n" aria-hidden="true"></b></div>';
     var S=window.MCS;
     if(S){g.querySelector('.gel-pp').onclick=function(){S.toggle()};
       g.querySelector('.gel-pr').onclick=function(){S.prev()};
       g.querySelector('.gel-nx').onclick=function(){S.next()};
       var last=40;g.querySelector('.gel-mu').onclick=function(){var v=S.state().vol;if(v>0){last=v;S.setVol(0)}else S.setVol(last||40)};
-      g.querySelector('input').oninput=function(){S.setVol(+this.value)}}
+      var ip=g.querySelector('input'),tk=g.querySelector('.gel-tk'),drag=0;ip.oninput=function(){S.setVol(+this.value)};
+      /* le curseur s'étire quand on tire au-delà des bords, puis revient en souplesse */
+      ip.addEventListener('pointerdown',function(){drag=1;tk.classList.add('drag')});
+      addEventListener('pointermove',function(e){if(!drag)return;var r=ip.getBoundingClientRect(),o=e.clientX>r.right?e.clientX-r.right:e.clientX<r.left?e.clientX-r.left:0,k=Math.min(Math.abs(o),90)/90;
+        tk.style.transformOrigin=o>0?'0 50%':'100% 50%';tk.style.transform=o?'scaleX('+(1+.1*(1-Math.pow(1-k,2)))+')':''});
+      addEventListener('pointerup',function(){if(!drag)return;drag=0;tk.classList.remove('drag');tk.style.transform=''})}
     gels.push(g);return g}
   function paintGel(s){
     html.classList.toggle('ve-play',s.playing);
@@ -55,7 +60,7 @@
       g.classList.toggle('on',s.playing);g.classList.toggle('mut',s.vol===0);
       g.querySelector('.gel-pp').setAttribute('aria-label',s.playing?'Pause':'Lecture');
       g.querySelector('.gel-mu').setAttribute('aria-label',s.vol===0?'Remettre le son':'Couper le son');
-      g.querySelectorAll('.gel-bars i').forEach(function(b,i){b.classList.toggle('on',(i+1)*10<=s.vol+4)});var r=g.querySelector('input');r.value=s.vol;r.style.setProperty('--p',s.vol+'%');
+      var n=Math.round(s.vol/5);g.querySelectorAll('.gel-tk i').forEach(function(b,i){b.className=i<n?'on':i==n?'th':''});g.querySelector('.gel-n').textContent=s.vol;var r=g.querySelector('input');r.value=s.vol;r.style.setProperty('--p',s.vol+'%');
       g.querySelector('.gel-st').textContent=(s.idx+1)+'/'+s.count;
       var ti=g.querySelector('.gel-ti'),b=ti.querySelector('b:not(.out)');
       if(!b.textContent){b.textContent=s.title}
