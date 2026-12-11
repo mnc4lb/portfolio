@@ -15,10 +15,9 @@
    '<div class="nvf-cols">'+
    '<div><p class="nvf-h">Menu</p><nav class="nvf-l" aria-label="Pied de page">'+menu.map(function(m){return link(m[0],m[1])}).join('')+'</nav></div>'+
    '<div><p class="nvf-h">Réseaux</p><div class="nvf-l">'+nets.map(function(m){return link(m[0],m[1],1)}).join('')+'</div></div>'+
-   '<div><p class="nvf-h">Contact</p><div class="nvf-l">'+link('mailto:maxime.chassard@hotmail.com','maxime.chassard@hotmail.com')+'<span class="nvf-m">Paris, disponible pour de nouveaux projets</span></div></div>'+
+   '<div><p class="nvf-h">Contact</p><div class="nvf-l">'+link('mailto:maxime.chassard@hotmail.com','maxime.chassard@hotmail.com')+'<span class="nvf-m">Paris et Île-de-France, à l’écoute de vos projets</span></div></div>'+
    '<a class="nvf-up" href="#" aria-label="Revenir en haut de la page"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg>Haut de page</a>'+
    '</div>'+
-   '<div class="nvf-bot"><span class="nvf-star" aria-hidden="true">'+s+'</span><span>© 2026 — Paris</span></div>'+
    '<div class="nvf-mq" aria-hidden="true"><div class="nvf-word">'+Array(4).join('<span>Maxime Chassard</span>')+'</div></div>';
   f.appendChild(el);if(v!=='0'&&sfx)sfx.removeAttribute('data-relief');
   el.querySelector('.nvf-up').addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
