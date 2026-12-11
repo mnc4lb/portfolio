@@ -1,0 +1,146 @@
+/* ===== Nav évolutive + gélule musique (branche de test) =====
+   Pistes : html[data-evo=a] Îlot central · [b] Coin · [c] Barre.
+   Principe commun : une petite gélule qui grandit en carte, ancrée à sa place (jamais plein écran). */
+:root{--ve-ink:#0d161f;--ve-e:cubic-bezier(.65,0,.15,1);--ve-o:cubic-bezier(.2,.7,.2,1);--ve-ph:44px}
+
+/* l'ancienne nav (liens en ligne, bouton Son, menu mobile) est remplacée */
+html[data-evo] .top .nav,html[data-evo] .top .sndw,html[data-evo] .nvp-menu,html[data-evo] .nvp-sheet{display:none!important}
+html.nve-open .top{transform:none!important;opacity:1!important}
+
+/* ---------- Surface qui grandit ---------- */
+.nve-w{position:absolute;top:var(--ny,24px);z-index:80;filter:drop-shadow(0 18px 40px rgba(13,22,31,.16))}
+.nve{position:relative;width:var(--cw,440px);max-width:calc(100vw - 24px);border-radius:28px;background:var(--ve-ink);color:#fff;
+  clip-path:var(--clip0);transition:clip-path .52s var(--ve-e);pointer-events:none}
+html.nve-open .nve{clip-path:inset(0 0 0 0 round 28px);pointer-events:auto}
+.nve-btn{position:absolute;top:0;height:var(--ve-ph);display:inline-flex;align-items:center;gap:10px;padding:0 18px;border:0;background:transparent;color:#fff;cursor:pointer;pointer-events:auto;
+  font:500 15px/1 Inter,sans-serif;border-radius:999px;white-space:nowrap}
+.nve-btn:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.nve-b{position:relative;width:16px;height:10px;flex:none}
+.nve-b::before,.nve-b::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor;border-radius:2px;transition:transform .35s var(--ve-o),top .35s var(--ve-o)}
+.nve-b::before{top:1px}.nve-b::after{top:7.5px}
+html.nve-open .nve-b::before{top:4.25px;transform:rotate(45deg)}
+html.nve-open .nve-b::after{top:4.25px;transform:rotate(-45deg)}
+/* petit signe « musique en cours » à côté de Menu (fixe, pas d'animation en boucle) */
+.nve-on{display:none;gap:2px;align-items:flex-end;height:10px}
+.nve-on i{width:2px;border-radius:1px;background:currentColor;opacity:.8}
+.nve-on i:nth-child(1){height:5px}.nve-on i:nth-child(2){height:10px}.nve-on i:nth-child(3){height:7px}
+html.ve-play .nve-on{display:inline-flex}
+
+.nve-in{padding:calc(var(--ve-ph) + 28px) 20px 20px;visibility:hidden;transition:visibility 0s .52s}
+html.nve-open .nve-in{visibility:visible;transition:none}
+.nve-in>*{opacity:0;transform:translateY(10px);transition:opacity .18s,transform .18s}
+html.nve-open .nve-in>*{opacity:1;transform:none;transition:opacity .35s,transform .5s var(--ve-o);transition-delay:calc(.16s + var(--k,0)*50ms)}
+
+/* liens : grands, lettres qui roulent, les autres s'estompent au survol */
+.nve-l{display:flex;flex-direction:column;padding:0 8px}
+.nve-l a{display:flex;align-items:center;justify-content:space-between;font:500 clamp(30px,3.2vw,40px)/1.16 Figtree,Inter,sans-serif;letter-spacing:-.025em;color:#fff;transition:opacity .25s}
+.nve-l:hover a{opacity:.38}
+.nve-l a:hover,.nve-l a:focus-visible{opacity:1}
+.nve-l a[aria-current=page] .nve-r{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.nve-r{position:relative;display:inline-block;overflow:hidden;height:1.16em}
+.nve-r i{font-style:normal;display:inline-block;transition:transform .32s var(--ve-o);transition-delay:calc(var(--j)*14ms)}
+.nve-r .r2{position:absolute;left:0;top:100%;white-space:nowrap}
+.nve-l a:hover .nve-r i,.nve-l a:focus-visible .nve-r i{transform:translateY(-100%)}
+
+.nve-m{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:22px 8px 18px;font:500 13px/1.4 Inter,sans-serif;color:rgba(255,255,255,.6)}
+.nve-m a{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;opacity:.85}
+.nve-m a:hover{opacity:1}
+.nve-m span{flex-basis:100%}
+
+/* ---------- La gélule musique ---------- */
+.gel{display:flex;align-items:center;gap:4px;height:64px;padding:8px 14px 8px 8px;border-radius:999px;background:rgba(255,255,255,.08);color:#fff}
+.gel button{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:inherit;cursor:pointer;transition:background-color .2s,opacity .2s}
+.gel button:hover{background:rgba(255,255,255,.1)}
+.gel button:focus-visible,.gel input:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.gel .gel-pp{width:48px;height:48px;background:#fff;color:var(--ve-ink)}
+.gel .gel-pp:hover{background:#fff;opacity:.88}
+.gel-pp .ic-pa,.gel.on .gel-pp .ic-pl{display:none}.gel.on .gel-pp .ic-pa{display:block}
+.gel-t{flex:1;min-width:0;padding:0 8px 0 10px;display:flex;flex-direction:column;gap:3px}
+.gel-ti{position:relative;height:1.25em;overflow:hidden;font:500 15px/1.25 Inter,sans-serif}
+.gel-ti b{position:absolute;inset:0;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .35s var(--ve-o),opacity .35s}
+.gel-ti b.out{transform:translateY(-100%);opacity:0}.gel-ti b.in{transform:translateY(100%);opacity:0}
+.gel-st{font:500 12px/1.2 Inter,sans-serif;opacity:.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gel-v{display:flex;align-items:center;gap:2px;flex:none}
+.gel-v input{-webkit-appearance:none;appearance:none;width:76px;height:20px;background:transparent;cursor:pointer;margin:0;--p:40%}
+.gel-v input::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(to right,currentColor var(--p),rgba(255,255,255,.22) var(--p))}
+.gel-v input::-moz-range-track{height:3px;border-radius:2px;background:rgba(255,255,255,.22)}
+.gel-v input::-moz-range-progress{height:3px;border-radius:2px;background:currentColor}
+.gel-v input::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;margin-top:-4.5px;border-radius:50%;background:currentColor;border:0}
+.gel-v input::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:currentColor;border:0}
+.gel-v .ic-x,.gel.mut .gel-v .ic-w{display:none}.gel.mut .gel-v .ic-x{display:block}
+
+/* ---------- A · Îlot central (Hidokmeh, The Design Society) ---------- */
+html[data-evo=a] .nve-w{left:50%;transform:translateX(-50%)}
+html[data-evo=a] .nve{--cw:440px;--clip0:inset(0 calc(50% - var(--pw)/2) calc(100% - var(--ve-ph)) calc(50% - var(--pw)/2) round 22px)}
+html[data-evo=a] .nve-btn{left:50%;transform:translateX(-50%)}
+html.nve-open[data-evo=a] .nve-btn{left:calc(100% - var(--pw)/2 - 0px)}
+html[data-evo=a] .nve-btn{transition:left .52s var(--ve-e)}
+
+/* ---------- B · Coin (Savvia) : carte claire qui s'ouvre depuis le coin ---------- */
+html[data-evo=b] .nve-w{right:var(--nx,40px)}
+html[data-evo=b] .nve{--cw:600px;background:#fff;color:var(--ve-ink);--clip0:inset(0 0 calc(100% - var(--ve-ph)) calc(100% - var(--pw)) round 22px)}
+html[data-evo=b] .nve-btn{right:0;color:#fff;transition:color .3s}
+html[data-evo=b] .nve-btn::before{content:"";position:absolute;inset:0;border-radius:999px;background:var(--ve-ink);z-index:-1;transition:opacity .3s}
+html[data-evo=b] .nve-btn{isolation:isolate}
+html.nve-open[data-evo=b] .nve-btn{color:var(--ve-ink)}
+html.nve-open[data-evo=b] .nve-btn::before{opacity:0}
+html[data-evo=b] .nve-g{display:grid;grid-template-columns:1fr 200px;gap:20px;align-items:end}
+html[data-evo=b] .nve-l a{color:var(--ve-ink)}
+html[data-evo=b] .nve-pv{position:relative;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:rgba(13,22,31,.06)}
+html[data-evo=b] .nve-pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+html[data-evo=b] .nve-pv img.on{opacity:1}
+html[data-evo=b] .nve-m{color:rgba(13,22,31,.56)}
+html[data-evo=b] .nve-m a{color:var(--ve-ink)}
+html[data-evo=b] .gel{background:rgba(13,22,31,.05);color:var(--ve-ink)}
+html[data-evo=b] .gel button:hover{background:rgba(13,22,31,.07)}
+html[data-evo=b] .gel .gel-pp{background:var(--ve-ink);color:#fff}
+html[data-evo=b] .gel-v input::-webkit-slider-runnable-track{background:linear-gradient(to right,currentColor var(--p),rgba(13,22,31,.16) var(--p))}
+html[data-evo=b] .gel-v input::-moz-range-track{background:rgba(13,22,31,.16)}
+html[data-evo=b] .nve-btn:focus-visible{outline-color:currentColor}
+.nve-pv{display:none}html[data-evo=b] .nve-pv{display:block}
+
+/* ---------- C · Barre (Dobre) : liens visibles, la barre s'agrandit selon le lien survolé ---------- */
+.nve-bar{display:none}
+html[data-evo=c] .nve-w{right:var(--nx,40px)}
+html[data-evo=c] .nve{--cw:max(var(--pw),460px);--clip0:inset(0 0 calc(100% - var(--ve-ph)) calc(100% - var(--pw)) round 22px)}
+html[data-evo=c] .nve-btn{display:none}
+html[data-evo=c] .nve-bar{position:absolute;top:0;right:0;height:var(--ve-ph);display:flex;align-items:center;padding:0 6px;pointer-events:auto}
+html[data-evo=c] .nve-bar a,html[data-evo=c] .nve-bar button{height:32px;display:inline-flex;align-items:center;gap:8px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:rgba(255,255,255,.72);font:500 14px/1 Inter,sans-serif;cursor:pointer;transition:color .2s,background-color .2s;white-space:nowrap}
+html[data-evo=c] .nve-bar a:hover,html[data-evo=c] .nve-bar a:focus-visible,html[data-evo=c] .nve-bar .cur,html[data-evo=c] .nve-bar a[aria-current=page],html[data-evo=c] .nve-bar button:hover{color:#fff}
+html[data-evo=c] .nve-bar .cur{background:rgba(255,255,255,.1)}
+html[data-evo=c] .nve-bar a:focus-visible,html[data-evo=c] .nve-bar button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+html[data-evo=c] .nve-g,html[data-evo=c] .nve-m{display:none}
+.nve-pn{display:none}
+html[data-evo=c] .nve-in{padding:calc(var(--ve-ph) + 10px) 10px 10px}
+html[data-evo=c] .nve-pn.on{display:block}
+html[data-evo=c] .nve-pn figure{margin:0;position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.06)}
+html[data-evo=c] .nve-pn img{width:100%;height:100%;object-fit:cover;display:block}
+html[data-evo=c] .nve-pn figcaption{position:absolute;left:16px;bottom:12px;font:500 28px/1.1 Figtree,Inter,sans-serif;letter-spacing:-.02em;color:#fff;text-shadow:0 1px 18px rgba(0,0,0,.35)}
+html[data-evo=c] .nve-pn .gel{margin-top:0}
+html[data-evo=c] .nve-pn .nve-m{display:flex;padding:14px 10px 4px}
+
+/* ---------- Mobile : toutes les pistes deviennent une gélule « Menu » à droite ---------- */
+@media (max-width:760px){
+  html[data-evo] .nve-w{right:12px!important;left:auto!important;transform:none!important}
+  html[data-evo] .nve{--cw:calc(100vw - 24px)!important}
+  html[data-evo=a] .nve{--clip0:inset(0 0 calc(100% - var(--ve-ph)) calc(100% - var(--pw)) round 22px)}
+  html[data-evo=a] .nve-btn,html.nve-open[data-evo=a] .nve-btn{left:auto;right:0;transform:none}
+  html[data-evo=b] .nve-g{grid-template-columns:1fr}
+  html[data-evo=b] .nve-pv{display:none}
+  .nve-l a{font-size:34px}
+  .gel-v input{display:none}
+  .gel{padding-right:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  .nve,.nve-in>*,.nve-r i,.gel-ti b,.nve-btn{transition:opacity .15s!important;transform:none!important}
+  .nve{clip-path:none!important;opacity:0}
+  html.nve-open .nve{opacity:1}
+  .nve-btn{opacity:1}
+}
+
+/* ---------- Sélecteur de piste (TEST UNIQUEMENT) ---------- */
+.ve-sw{position:fixed;left:16px;bottom:16px;z-index:90;display:flex;align-items:center;gap:4px;padding:4px 4px 4px 14px;border-radius:999px;background:#fff;color:var(--ve-ink);box-shadow:0 6px 24px rgba(13,22,31,.14);font:500 13px/1 Inter,sans-serif}
+.ve-sw a{padding:9px 12px;border-radius:999px;color:inherit}
+.ve-sw a:hover{background:rgba(13,22,31,.06)}
+.ve-sw a[aria-current]{background:var(--ve-ink);color:#fff}
+html[data-evo=c] .nve-in>.gel{display:none}
