@@ -64,3 +64,27 @@
   .tr1,.tr2{border-radius:28px}
 }
 @media (prefers-reduced-motion:reduce){.tr-lit span{opacity:1}.tr4-i{transition:opacity .2s}}
+
+/* 5-7 · Mix Liora + Bento sur fond clair teinté (orange Liora, jamais foncé) */
+.tr-sec5{--tr-bg:#FFF2EE}.tr-sec6{--tr-bg:#FFE6DE}.tr-sec7{--tr-bg:#F5EFE7}
+.tr5{background:var(--tr-bg);color:var(--tr-ink);border-radius:40px;padding:clamp(72px,8vw,128px) clamp(24px,4vw,64px) clamp(24px,3vw,48px);max-width:1600px;margin:0 auto;box-sizing:border-box}
+.tr5-k{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;background:var(--tr-or);color:var(--tr-ink);font:500 14px/1 Inter,sans-serif;margin-bottom:28px!important}
+.tr5 .tr-h{max-width:12ch;margin-bottom:clamp(56px,7vw,96px)}
+.tr5-g{display:grid;grid-template-columns:1.45fr 1fr;gap:12px}
+.tr5-c{border-radius:32px;padding:32px;display:flex;flex-direction:column;justify-content:flex-end;min-height:260px;background:#fff}
+.tr5-c p{font:400 16px/1.45 Inter,sans-serif;margin-top:18px;max-width:24ch;color:rgba(13,22,31,.6)}
+.tr5 .tr-n{font-size:clamp(60px,6.4vw,116px)}
+.tr5-a{grid-row:1/3;padding:12px 12px 32px;gap:32px;justify-content:space-between;overflow:hidden}
+.tr5-a figure{margin:0;border-radius:20px;overflow:hidden;background:var(--tr-bg);aspect-ratio:16/8.6}
+.tr5-a img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+.tr5-a>div{padding:0 20px}
+.tr5-b{background:var(--tr-or)}
+.tr5-b p{color:rgba(13,22,31,.78)}
+@media (max-width:860px){.tr5-g{grid-template-columns:1fr}.tr5-a{grid-row:auto}.tr5{border-radius:28px}}
+
+/* Réglage du flou du héros (test) */
+.hb-p{position:fixed;left:16px;bottom:70px;z-index:90;display:flex;align-items:center;gap:12px;padding:8px 16px 8px 18px;border-radius:999px;background:#fff;color:#0d161f;box-shadow:0 6px 24px rgba(13,22,31,.14);font:500 13px/1 Inter,sans-serif}
+.hb-p input{width:140px;accent-color:#0d161f}
+.hb-p output{min-width:38px;font-variant-numeric:tabular-nums}
+.hb-p button{border:0;background:transparent;font:inherit;color:inherit;padding:6px 8px;border-radius:999px;cursor:pointer}
+.hb-p button:hover{background:rgba(13,22,31,.06)}

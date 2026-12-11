@@ -101,3 +101,5 @@ html[data-da=clair] body .top{position:fixed!important;top:0;left:0;right:0;bord
 html.k-hero body .top{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 /* nav alignee sur le h1 */
 html[data-da=clair] body .top>.w{max-width:1600px!important;padding:clamp(14px,1.6vw,24px) clamp(20px,4vw,56px)!important;margin:0 auto!important;width:auto!important}
+/* flou réglable de l'image du héros (léger agrandissement pour masquer les bords flous) */
+.k-fr img{filter:blur(var(--hb,0px));transform:scale(calc(1.25 + var(--hbz,0) - var(--o,0)*.17 - var(--p,0)*.08))}
