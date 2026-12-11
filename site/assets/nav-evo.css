@@ -260,3 +260,56 @@ html[data-bv="5"] .gel button:hover,html[data-bv="2"] .gel button:hover{backgrou
   .ve-sw{right:16px;overflow-x:auto;scrollbar-width:none}
   .ve-sw a,.ve-sw span{white-space:nowrap}
 }
+
+/* =====================================================================
+   Retours du 11 déc. : variante 1 « Carte » retenue, ouverture/fermeture plus douces,
+   réseaux sans flèche, gélule : titre · précédent · lecture · suivant · volume
+   ===================================================================== */
+:root{--ve-out:cubic-bezier(.16,1,.3,1);--ve-io:cubic-bezier(.65,0,.35,1)}
+
+/* la carte : se déploie vite puis se pose (sortie expo), se replie en douceur après le contenu */
+.nve{transition:clip-path .5s var(--ve-io) .1s}
+html.nve-open .nve{transition:clip-path .72s var(--ve-out)}
+html[data-bv="1"] .nve-w{transition:filter .5s}
+.nve-in{transition:visibility 0s .62s}
+
+/* contenu : sort d'abord (rapide), entre ensuite lien par lien */
+.nve-in>*{opacity:0;transform:translateY(8px);transition:opacity .16s ease-in,transform .2s ease-in}
+html.nve-open .nve-in>*{opacity:1;transform:none;transition:opacity .5s ease-out,transform .8s var(--ve-out);transition-delay:calc(.2s + var(--k,0)*60ms)}
+.nve-in>.nve-g{opacity:1!important;transform:none!important}
+.nve-l a{opacity:0;transform:translateY(14px);transition:opacity .14s ease-in,transform .2s ease-in}
+html.nve-open .nve-l a{opacity:1;transform:none;transition:opacity .45s ease-out,transform .8s var(--ve-out);transition-delay:calc(.12s + var(--i,0)*45ms)}
+html.nve-open .nve-l:hover a{opacity:.38;transition:opacity .25s;transition-delay:0s}
+html.nve-open .nve-l a:hover,html.nve-open .nve-l a:focus-visible{opacity:1}
+html[data-evo=b] .nve-pv{opacity:0;transform:scale(1.04);transition:opacity .16s,transform .3s ease-in}
+html.nve-open[data-evo=b] .nve-pv{opacity:1;transform:none;transition:opacity .5s ease-out .2s,transform 1s var(--ve-out) .1s}
+html[data-evo=b] .nve-pv img{transition:opacity .4s ease}
+
+/* bouton : la gélule d'encre s'efface à l'ouverture et revient à la toute fin de la fermeture */
+html[data-evo=b] .nve-btn{transition:color .25s .4s}
+html[data-evo=b] .nve-btn::before{transition:opacity .3s ease .38s}
+html.nve-open[data-evo=b] .nve-btn{transition:color .2s}
+html.nve-open[data-evo=b] .nve-btn::before{transition:opacity .18s ease}
+/* « Menu » / « Fermer » : le mot roule */
+.nve-t{display:inline-grid;overflow:hidden;height:1.2em;line-height:1.2em;justify-items:end}
+.nve-t>span{grid-area:1/1;transition:transform .5s var(--ve-out)}
+.nve-t>span+span{transform:translateY(110%)}
+html.nve-open .nve-t>span:first-child{transform:translateY(-110%)}
+html.nve-open .nve-t>span+span{transform:none}
+
+/* réseaux : texte souligné, sans flèche */
+.nve-m{padding:24px 8px 18px;gap:6px 22px}
+
+/* gélule : titre ferré à gauche, puis précédent · lecture · suivant · volume */
+.gel{gap:2px;padding:8px 14px 8px 22px}
+.gel-t{flex-direction:row;align-items:baseline;gap:10px;padding:0 12px 0 0}
+.gel-ti{flex:0 1 auto;min-width:0}
+.gel-ti b{position:relative;display:block}
+.gel-ti b.in,.gel-ti b.out{position:absolute;inset:0}
+.gel-st{flex:none;font-variant-numeric:tabular-nums}
+.gel .gel-pp{margin:0 2px}
+.gel-v{margin-left:8px}
+html[data-bv="4"] .gel{padding-left:0}
+@media (max-width:760px){.gel{padding-left:18px}}
+@media (prefers-reduced-motion:reduce){.nve-l a,.nve-pv,.nve-t>span{transition:opacity .15s!important;transform:none!important}
+  .nve-t>span+span{opacity:0}html.nve-open .nve-t>span:first-child{opacity:0}html.nve-open .nve-t>span+span{opacity:1}}

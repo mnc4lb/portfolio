@@ -4,11 +4,11 @@
   var html=document.documentElement,top=document.getElementById('topbar');if(!top)return;
   var P={a:'Îlot central',b:'Coin',c:'Barre'};
   var q=(location.search.match(/[?&]nav=([abc])/)||[])[1];
-  try{if(q)sessionStorage.setItem('ve',q);q=q||sessionStorage.getItem('ve')}catch(e){}
+
   var piste=P[q]?q:'b';
   var V={1:'Carte',2:'Éclosion',3:'Éventail',4:'Typo-image',5:'Goutte'};
   var qv=(location.search.match(/[?&]v=([1-5])/)||[])[1];
-  try{if(qv)sessionStorage.setItem('vv',qv);qv=qv||sessionStorage.getItem('vv')}catch(e){}
+
   var bv=V[qv]?qv:'1';
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mob=matchMedia('(max-width:760px)');
@@ -28,15 +28,15 @@
     nx:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 6.5v11a.8.8 0 0 0 1.25.66l7.25-5.06V17a1 1 0 0 0 2 0V7a1 1 0 0 0-2 0v3.9L8.25 5.84A.8.8 0 0 0 7 6.5z"/></svg>',
     vo:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="ic-w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="ic-x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>'
   };
-  var SOC='<a href="https://www.linkedin.com/in/maximechassard/" rel="noopener">LinkedIn ↗</a><a href="https://dribbble.com/masha-design" rel="noopener">Dribbble ↗</a><a href="https://www.malt.fr/profile/maximechassard" rel="noopener">Malt ↗</a>';
+  var SOC='<a href="https://www.linkedin.com/in/maximechassard/" target="_blank" rel="noopener">LinkedIn<span class="sr"> (nouvel onglet)</span></a><a href="https://dribbble.com/masha-design" target="_blank" rel="noopener">Dribbble<span class="sr"> (nouvel onglet)</span></a><a href="https://www.malt.fr/profile/maximechassard" target="_blank" rel="noopener">Malt<span class="sr"> (nouvel onglet)</span></a>';
 
   /* ---- gélule musique ---- */
   var gels=[];
   function gel(){
     var g=el('div','gel');g.setAttribute('role','group');g.setAttribute('aria-label','Musique');
-    g.innerHTML='<button class="gel-pp" type="button" aria-label="Lecture">'+IC.pl+IC.pa+'</button>'+
-      '<div class="gel-t"><span class="gel-ti" aria-live="polite"><b></b></span><span class="gel-st"></span></div>'+
+    g.innerHTML='<div class="gel-t"><span class="gel-ti" aria-live="polite"><b></b></span><span class="gel-st"></span></div>'+
       '<button class="gel-pr" type="button" aria-label="Morceau précédent">'+IC.pr+'</button>'+
+      '<button class="gel-pp" type="button" aria-label="Lecture">'+IC.pl+IC.pa+'</button>'+
       '<button class="gel-nx" type="button" aria-label="Morceau suivant">'+IC.nx+'</button>'+
       '<div class="gel-v"><button class="gel-mu" type="button" aria-label="Couper le son">'+IC.vo+'</button><span class="gel-bars" aria-hidden="true">'+'<i></i>'.repeat(10)+'</span><input type="range" min="0" max="100" step="1" aria-label="Volume"></div>';
     var S=window.MCS;
@@ -53,7 +53,7 @@
       g.querySelector('.gel-pp').setAttribute('aria-label',s.playing?'Pause':'Lecture');
       g.querySelector('.gel-mu').setAttribute('aria-label',s.vol===0?'Remettre le son':'Couper le son');
       g.querySelectorAll('.gel-bars i').forEach(function(b,i){b.classList.toggle('on',(i+1)*10<=s.vol+4)});var r=g.querySelector('input');r.value=s.vol;r.style.setProperty('--p',s.vol+'%');
-      g.querySelector('.gel-st').textContent='Musique générative · '+(s.idx+1)+'/'+s.count;
+      g.querySelector('.gel-st').textContent=(s.idx+1)+'/'+s.count;
       var ti=g.querySelector('.gel-ti'),b=ti.querySelector('b:not(.out)');
       if(!b.textContent){b.textContent=s.title}
       else if(b.textContent!==s.title){var n=el('b','in');n.textContent=s.title;ti.appendChild(n);
@@ -63,15 +63,15 @@
 
   /* ---- construction ---- */
   var w=el('div','nve-w'),card=el('div','nve');card.id='nve';
-  var btn=el('button','nve-btn','<span class="nve-on" aria-hidden="true"><i></i><i></i><i></i></span><span class="nve-t">Menu</span><span class="nve-b" aria-hidden="true"></span>');
+  var btn=el('button','nve-btn','<span class="nve-on" aria-hidden="true"><i></i><i></i><i></i></span><span class="nve-t" aria-hidden="true"><span>Menu</span><span>Fermer</span></span><span class="sr nve-sr">Menu</span><span class="nve-b" aria-hidden="true"></span>');
   btn.type='button';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','nve-in');
   var inn=el('div','nve-in');inn.id='nve-in';
   var links=el('nav','nve-l');links.setAttribute('aria-label','Menu');
-  L.forEach(function(it){var a=el('a',null,(bv==='4'&&piste==='b')?'<span class="nve-tx">'+it[1]+'</span>':roll(it[1]));a.style.setProperty('--img','url('+PV[it[0]]+')');a.href=it[0];a.setAttribute('aria-label',it[1]);a.dataset.ve=it[0];if(here===it[0])a.setAttribute('aria-current','page');links.appendChild(a)});
+  L.forEach(function(it){var a=el('a',null,(bv==='4'&&piste==='b')?'<span class="nve-tx">'+it[1]+'</span>':roll(it[1]));a.style.setProperty('--img','url('+PV[it[0]]+')');a.style.setProperty('--i',L.indexOf(it));a.href=it[0];a.setAttribute('aria-label',it[1]);a.dataset.ve=it[0];if(here===it[0])a.setAttribute('aria-current','page');links.appendChild(a)});
   var pv=el('div','nve-pv');pv.setAttribute('aria-hidden','true');
   L.forEach(function(it){var im=el('img');im.alt='';im.loading='lazy';im.decoding='async';im.src=PV[it[0]];im.dataset.ve=it[0];pv.appendChild(im)});
   var grid=el('div','nve-g');grid.appendChild(links);grid.appendChild(pv);grid.style.setProperty('--k',0);
-  var meta=el('div','nve-m',SOC+(SPOTIFY?'<a href="'+SPOTIFY+'" rel="noopener">Playlist Spotify ↗</a>':'')+'<span>Paris, disponible pour de nouveaux projets</span>');meta.style.setProperty('--k',1);
+  var meta=el('div','nve-m',SOC+(SPOTIFY?'<a href="'+SPOTIFY+'" target="_blank" rel="noopener">Spotify</a>':''));meta.style.setProperty('--k',1);
   var g1=gel();g1.style.setProperty('--k',2);
   inn.appendChild(grid);inn.appendChild(meta);inn.appendChild(g1);
   /* B5 Goutte : point qui suit le survol */
@@ -92,7 +92,7 @@
     var pn=el('div','nve-pn','<figure><img alt="" loading="lazy" decoding="async" src="'+PV[it[0]]+'"><figcaption>'+it[1]+'</figcaption></figure>');pn.dataset.ve=it[0];inn.appendChild(pn)});
   var mb=el('button',null,'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Musique');
   mb.type='button';mb.dataset.ve='music';mb.setAttribute('aria-expanded','false');bar.appendChild(mb);
-  var pm=el('div','nve-pn');pm.dataset.ve='music';pm.appendChild(gel());pm.appendChild(el('div','nve-m',SOC+(SPOTIFY?'<a href="'+SPOTIFY+'" rel="noopener">Playlist Spotify ↗</a>':'')));inn.appendChild(pm);
+  var pm=el('div','nve-pn');pm.dataset.ve='music';pm.appendChild(gel());pm.appendChild(el('div','nve-m',SOC+(SPOTIFY?'<a href="'+SPOTIFY+'" target="_blank" rel="noopener">Spotify</a>':'')));inn.appendChild(pm);
 
   card.appendChild(btn);card.appendChild(bar);card.appendChild(inn);w.appendChild(card);top.appendChild(w);
   if(piste==='b'||piste==='c')w.appendChild(btn);
@@ -131,7 +131,7 @@
     if(anim)anim.cancel();
     anim=card.animate(o?[{clipPath:P0},{clipPath:P1,offset:.35,easing:'cubic-bezier(.4,0,.2,1)'},{clipPath:P2,offset:.72},{clipPath:P3}]:[{clipPath:P3},{clipPath:P1,offset:.6},{clipPath:P0}],
       {duration:o?760:460,easing:o?'cubic-bezier(.3,.7,.2,1)':'cubic-bezier(.6,0,.4,1)',fill:'forwards'});}
-  function open(o){goo(o);html.classList.toggle('nve-open',o);btn.setAttribute('aria-expanded',o);btn.querySelector('.nve-t').textContent=o?'Fermer':'Menu';
+  function open(o){goo(o);html.classList.toggle('nve-open',o);btn.setAttribute('aria-expanded',o);btn.querySelector('.nve-sr').textContent=o?'Fermer le menu':'Menu';
     if(!o){bar.querySelectorAll('.cur').forEach(function(a){a.classList.remove('cur')});mb.setAttribute('aria-expanded','false')}}
   show((L.filter(function(i){return i[0]===here})[0]||L[0])[0]);bar.querySelectorAll('.cur').forEach(function(a){a.classList.remove('cur')});
   btn.addEventListener('click',function(){open(!html.classList.contains('nve-open'))});
@@ -151,7 +151,7 @@
   var y0=scrollY;addEventListener('scroll',function(){if(html.classList.contains('nve-open')&&Math.abs(scrollY-y0)>80)open(false);if(!html.classList.contains('nve-open'))y0=scrollY},{passive:true});
 
   /* ---- sélecteur de piste (test) ---- */
-  var sw=el('nav','ve-sw');sw.setAttribute('aria-label','Variantes de navigation (test)');sw.appendChild(el('span',null,'Coin'));
+  if(!/[?&]nav=/.test(location.search)){}else{var sw=el('nav','ve-sw');sw.setAttribute('aria-label','Variantes de navigation (test)');sw.appendChild(el('span',null,'Coin'));
   Object.keys(V).forEach(function(k){var a=el('a',null,k+' · '+V[k]);a.href='?nav=b&v='+k;if(piste==='b'&&k===bv)a.setAttribute('aria-current','true');sw.appendChild(a)});
-  document.body.appendChild(sw);
+  document.body.appendChild(sw)}
 })();
