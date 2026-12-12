@@ -63,4 +63,4 @@ html body ol.res>li{font-size:clamp(18px,1.4vw,20px)!important;line-height:1.4!i
 }
 
 /* Titre « Projets » en retrait : les noms de projets dominent */
-html body #projets .k-hd .k-h2{color:rgba(13,22,31,.45)}
+html body #projets .k-hd .k-h2{font-size:var(--ty-2)!important;color:rgba(13,22,31,.55)}
