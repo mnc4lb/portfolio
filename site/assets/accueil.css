@@ -104,8 +104,17 @@ html[data-da=clair] body .top>.w{max-width:1600px!important;padding:clamp(14px,1
 /* voile doux : sombre seulement derrière le texte, l'image reste lumineuse en haut */
 .k-fr::after{background:linear-gradient(to top,rgba(13,22,31,.62) 0%,rgba(13,22,31,.38) 40%,rgba(13,22,31,.06) 80%),linear-gradient(to right,rgba(13,22,31,.22),rgba(13,22,31,0) 60%)}
 .k a.k-t2{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
-/* Avis : deux cartes empilées qui dépassent derrière (décor) */
-.k-st{position:relative;isolation:isolate;width:100%;margin-bottom:24px}
-.k-st::before,.k-st::after{content:"";position:absolute;inset:0;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(13,22,31,.05),0 6px 20px rgba(13,22,31,.04);pointer-events:none}
-.k-st::before{z-index:-1;transform:translateY(12px) scaleX(.96);transform-origin:bottom}
-.k-st::after{z-index:-2;transform:translateY(24px) scaleX(.92);transform-origin:bottom;background:#fcfcfc}
+/* Avis : cartes empilées qui dépassent (haut gauche, haut droite, dessous) ; au survol elles s'écartent ; lien vers /testimonials */
+a.k-st{position:relative;isolation:isolate;display:block;width:100%;margin:28px 0 36px;color:inherit;text-decoration:none;border-radius:16px}
+.k-st .k-sb{position:absolute;inset:0;z-index:-1;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(13,22,31,.05),0 8px 24px rgba(13,22,31,.05);pointer-events:none;transition:transform .3s cubic-bezier(.23,1,.32,1)}
+.k-st .k-sb:nth-child(1){transform:translate(-6px,-10px) rotate(-2deg)}
+.k-st .k-sb:nth-child(2){transform:translate(6px,-12px) rotate(1.6deg)}
+.k-st .k-sb:nth-child(3){transform:translateY(14px) scaleX(.95);background:#fcfcfc}
+.k-st .k-rv{transition:box-shadow .3s cubic-bezier(.23,1,.32,1)}
+@media (hover:hover){
+a.k-st:hover .k-sb:nth-child(1){transform:translate(-14px,-20px) rotate(-3.5deg)}
+a.k-st:hover .k-sb:nth-child(2){transform:translate(14px,-22px) rotate(3deg)}
+a.k-st:hover .k-sb:nth-child(3){transform:translateY(26px) scaleX(.93)}
+}
+a.k-st:focus-visible{outline:2px solid #0d161f;outline-offset:6px}
+@media (prefers-reduced-motion:reduce){.k-st .k-sb{transition:none}}
