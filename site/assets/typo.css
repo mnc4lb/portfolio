@@ -61,3 +61,6 @@ html body ol.res>li{font-size:clamp(18px,1.4vw,20px)!important;line-height:1.4!i
   html[data-ms="2"]:not(.nve-open)[data-evo=b] .nve-btn::before{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#E7E8EA!important}
   html[data-ms="2"].ve-hero:not(.nve-open)[data-evo=b] .nve-btn::before{background:rgba(13,22,31,.82)!important}
 }
+
+/* Titre « Projets » en retrait : les noms de projets dominent */
+html body #projets .k-hd .k-h2{color:rgba(13,22,31,.45)}
