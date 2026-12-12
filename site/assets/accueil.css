@@ -106,15 +106,16 @@ html[data-da=clair] body .top>.w{max-width:1600px!important;padding:clamp(14px,1
 .k a.k-t2{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
 /* Avis : pile de vrais avis (même design), légèrement tournés : dépassent en haut et en bas ; s'écartent au survol ; lien vers /testimonials */
 a.k-st{position:relative;isolation:isolate;display:block;width:100%;margin:48px 0 56px;color:inherit;text-decoration:none;border-radius:16px}
-.k-st .k-sb{position:absolute;inset:0;z-index:-1;margin:0;overflow:hidden;pointer-events:none;box-shadow:0 0 0 1px rgba(13,22,31,.05),0 2px 4px rgba(13,22,31,.04),0 12px 32px -8px rgba(13,22,31,.10);transition:transform .4s cubic-bezier(.23,1,.32,1),box-shadow .4s cubic-bezier(.23,1,.32,1)}
+.k-st .k-sb{position:absolute;inset:0;z-index:-1;margin:0;overflow:hidden;pointer-events:none;box-shadow:0 0 0 1px rgba(13,22,31,.05),0 2px 4px rgba(13,22,31,.04),0 12px 32px -8px rgba(13,22,31,.10);transition:transform .8s cubic-bezier(.33,1,.68,1),box-shadow .8s cubic-bezier(.33,1,.68,1)}
+.k-st .k-sb:nth-child(2){transition-delay:.05s}
 .k-st .k-sb:nth-child(1){transform:translate(-8px,-6px) rotate(-3.4deg)}
 .k-st .k-sb:nth-child(2){transform:translate(10px,8px) rotate(2.6deg)}
-.k-st>.k-rv{box-shadow:0 0 0 1px rgba(13,22,31,.04),0 2px 4px rgba(13,22,31,.04),0 20px 48px -12px rgba(13,22,31,.16);transition:box-shadow .4s cubic-bezier(.23,1,.32,1)}
+.k-st>.k-rv:not(.k-sb){box-shadow:0 0 0 1px rgba(13,22,31,.04),0 2px 4px rgba(13,22,31,.04),0 20px 48px -12px rgba(13,22,31,.16);transition:box-shadow .7s cubic-bezier(.22,1,.36,1)}
 @media (hover:hover){
 a.k-st:hover .k-sb:nth-child(1){transform:translate(-20px,-10px) rotate(-5.6deg)}
 a.k-st:hover .k-sb:nth-child(2){transform:translate(22px,12px) rotate(4.6deg)}
 a.k-st:hover .k-sb{box-shadow:0 0 0 1px rgba(13,22,31,.06),0 4px 8px rgba(13,22,31,.05),0 20px 44px -10px rgba(13,22,31,.14)}
-a.k-st:hover>.k-rv{box-shadow:0 0 0 1px rgba(13,22,31,.04),0 4px 8px rgba(13,22,31,.05),0 28px 64px -14px rgba(13,22,31,.22)}
+a.k-st:hover>.k-rv:not(.k-sb){box-shadow:0 0 0 1px rgba(13,22,31,.04),0 4px 8px rgba(13,22,31,.05),0 28px 64px -14px rgba(13,22,31,.22)}
 }
 a.k-st:focus-visible{outline:2px solid #0d161f;outline-offset:6px}
-@media (prefers-reduced-motion:reduce){.k-st .k-sb,.k-st>.k-rv{transition:none}}
+@media (prefers-reduced-motion:reduce){.k-st .k-sb,.k-st>.k-rv:not(.k-sb){transition:none}}
